@@ -1,0 +1,584 @@
+/* =========================================================
+   ЕРӨНХИЙ ТОХИРГОО
+   ========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Archivo", Arial, sans-serif;
+  background: #fff;
+  color: #111;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      /* Зураг хэлбэрээ алдахгүй, хайрцгаа дүүргэнэ */
+}
+
+
+/* =========================================================
+   HERO — дээд өнгөт хэсэг
+   ========================================================= */
+.hero {
+  --w: min(1000px, 72vw);   /* Голын том картын өргөн */
+  --time: 20s;              /* Нэг бүтэн эргэлт: 5 слайд × 4 секунд */
+
+  position: relative;
+  padding: 24px 0 36px;
+  overflow: hidden;
+}
+
+/* Арын өнгөт давхарга: дээрээ өнгөтэй, доошоо цагаан болж уусна.
+   Өнгө нь (background-color) animation-аар солигдоно. */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-color: #3f8f3f;
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0) 30%, #fff 100%);
+  transition: background-color 0.6s;
+  animation: heroColor var(--time) infinite;
+}
+
+/* Слайд солигдох бүрт арын өнгө солигдоно (Figma дээрх ногоон → хөх → улаан) */
+@keyframes heroColor {
+  0%,  16% { background-color: #3f8f3f; }  /* Loki   — ногоон  */
+  20%, 36% { background-color: #0c2d6b; }  /* Thor   — хөх     */
+  40%, 56% { background-color: #8e0e0e; }  /* Batman — улаан   */
+  60%, 76% { background-color: #a8682c; }  /* Dune   — элсэн   */
+  80%, 96% { background-color: #0f6e8c; }  /* Avatar — цэнхэр  */
+  100%     { background-color: #3f8f3f; }
+}
+
+
+/* ---------- Ambient light (YouTube шиг) ----------
+   Script голын видеоны жижигхэн (96×54) хувийг энэ canvas дээр зурна.
+   CSS үүнийг hero-гийн хэмжээнд сунгаж, хүчтэй blur хийснээр
+   видеоны өнгө зөөлөн гэрэл болж тархана. */
+.ambient {
+  position: absolute;
+  top: -10%;                /* blur-ын бүдэг ирмэг харагдахгүйн тулд бага зэрэг томруулна */
+  left: -10%;
+  width: 120%;
+  height: 120%;
+  filter: blur(60px) saturate(1.5);
+  opacity: 0.85;
+  pointer-events: none;
+  /* Доошоо уусаж, доорх цагаан хэсэг рүү шилжинэ */
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 85%);
+          mask-image: linear-gradient(to bottom, #000 40%, transparent 85%);
+}
+
+
+/* ---------- Толгой (header) ---------- */
+.header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+}
+
+.logo img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.nav {
+  display: flex;
+  gap: 48px;
+  padding: 10px 40px;
+  background: #fff;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.nav a {
+  transition: opacity 0.2s;
+}
+
+.nav a:hover {
+  opacity: 0.5;
+}
+
+/* Хайлт: дугуй товч, дарахад (focus) input нь сунаж гарна */
+.search {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 11px;
+  background: #fff;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.search input {
+  width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  transition: width 0.3s, margin 0.3s;
+}
+
+.search:focus-within input {
+  width: 170px;
+  margin-right: 8px;
+}
+
+
+/* =========================================================
+   СЛАЙДЕР — JS-гүй, зөвхөн CSS animation
+   ---------------------------------------------------------
+   Санаа нь: 5 карт бүгд нэг ижил "slide" animation-тай.
+   Гэхдээ тус бүр өөр animation-delay-тэй учраас
+   нэг агшинд өөр өөр байрлалд байна:
+        зүүн2   зүүн1   [ ГОЛ ]   баруун1   баруун2
+   4 секунд тутамд бүгд нэг байр зүүн тийш шилжинэ.
+   ========================================================= */
+.slider {
+  position: relative;
+  z-index: 1;
+  height: calc(var(--w) * 0.5625);   /* 16:9 харьцаа */
+  margin-top: 28px;
+}
+
+.card {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--w);
+  height: 100%;
+  margin-left: calc(var(--w) / -2);  /* Яг голд нь байрлуулна */
+
+  border-radius: 28px;
+  overflow: hidden;
+  background: #222;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35),
+              0 0 0 1px rgba(255, 255, 255, 0.25);
+
+  /* Цэг дээр дарахад картууд зөөлөн шилжинэ */
+  transition: transform 0.6s, filter 0.6s, opacity 0.6s;
+  animation: slide var(--time) infinite;
+}
+
+/* Хасах (-) delay = animation-ыг "дундаас нь" эхлүүлнэ.
+   Ингэснээр карт бүр эхнээсээ өөр байрлалд зогсож байна. */
+.card-1 { animation-delay: 0s; }                          /* голд      */
+.card-2 { animation-delay: calc(var(--time) * -0.8); }    /* баруун 1  */
+.card-3 { animation-delay: calc(var(--time) * -0.6); }    /* баруун 2  */
+.card-4 { animation-delay: calc(var(--time) * -0.4); }    /* зүүн 2    */
+.card-5 { animation-delay: calc(var(--time) * -0.2); }    /* зүүн 1    */
+
+/* Нэг картын бүтэн замнал (20 секундэд):
+   гол → зүүн1 → зүүн2 → (алга болоод) баруун2 → баруун1 → гол
+   Хувь бүр дээр 16% зогсоод, 4% хөдөлнө (3.2с зогсох, 0.8с шилжих) */
+@keyframes slide {
+  0%, 16% {                                   /* ГОЛ */
+    transform: translateX(0) scale(1);
+    filter: brightness(1);
+    opacity: 1;
+    z-index: 5;
+  }
+  20%, 36% {                                  /* ЗҮҮН 1 */
+    transform: translateX(-25%) scale(0.8);
+    filter: brightness(0.5);
+    z-index: 4;
+  }
+  40%, 56% {                                  /* ЗҮҮН 2 */
+    transform: translateX(-45%) scale(0.6);
+    filter: brightness(0.35);
+    opacity: 1;
+    z-index: 3;
+  }
+  58% {                                       /* алга болно */
+    transform: translateX(-45%) scale(0.6);
+    opacity: 0;
+    z-index: 1;
+  }
+  58.1% {                                     /* харагдахгүйгээр баруун тийш үсэрнэ */
+    transform: translateX(45%) scale(0.6);
+    opacity: 0;
+  }
+  60%, 76% {                                  /* БАРУУН 2 */
+    transform: translateX(45%) scale(0.6);
+    filter: brightness(0.35);
+    opacity: 1;
+    z-index: 3;
+  }
+  80%, 96% {                                  /* БАРУУН 1 */
+    transform: translateX(25%) scale(0.8);
+    filter: brightness(0.5);
+    z-index: 4;
+  }
+  100% {                                      /* дахиад ГОЛ */
+    transform: translateX(0) scale(1);
+    filter: brightness(1);
+    z-index: 5;
+  }
+}
+
+
+/* ---------- Карт доторх видео (Thor) ---------- */
+/* Видео босоо (9:16) учир бүтнээр нь голд нь харуулна (contain).
+   Хоёр талын хоосон зайг бүдгэрүүлсэн зураг дүүргэнэ.
+   Картыг бүтэн дүүргэмээр бол contain-ыг cover болгоно. */
+.card-video {
+  /* -90° эргүүлэхэд өргөн, өндөр нь солигддог. Тиймээс видеоны хайрцгийг
+     урьдаас босоо (картын өндөр × картын өргөн) болгоод голд нь тавьж эргүүлнэ.
+     Эргэсний дараа картыг яг бүтэн дүүргэнэ. */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--w) * 0.5625);   /* = картын өндөр */
+  height: var(--w);                 /* = картын өргөн */
+  object-fit: cover;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+/* Хэвтээ видео (Dune г.м.) — эргүүлэхгүй, картыг шууд дүүргэнэ */
+.card-video.no-rotate {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+}
+
+.video-bg {
+  filter: blur(24px) brightness(0.6);
+  transform: scale(1.15);   /* blur-ын бүдэг ирмэгийг нууна */
+}
+
+
+/* ---------- Картын мэдээлэл (Figma-гийн Thor шиг) ---------- */
+.info {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 6% 9%;
+  color: #fff;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.2) 70%, transparent);
+
+  opacity: 0;                 /* Ердийн үед нуугдмал */
+  transition: opacity 0.4s;
+}
+
+.card:hover .info {
+  opacity: 1;                 /* Хулгана очиход гарч ирнэ */
+}
+
+.rating {
+  position: absolute;
+  top: 7%;
+  left: 6%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.imdb {
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #f5c518;
+  color: #000;
+  font-weight: 900;
+}
+
+.info h3 {
+  margin-bottom: 14px;
+  font-size: clamp(20px, 3.4vw, 46px);
+  font-weight: 800;
+  font-stretch: 75%;
+}
+
+.info p {
+  font-size: clamp(11px, 1.1vw, 15px);
+  line-height: 1.7;
+}
+
+.info b {
+  display: inline-block;
+  min-width: 9em;
+}
+
+
+/* ---------- Доорх цэгүүд ---------- */
+.dots {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.dots label {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: width 0.3s, background 0.3s, transform 0.2s;
+  animation: dot var(--time) infinite;
+}
+
+.dots label:hover {
+  transform: scale(1.3);
+}
+
+/* Цэгүүд карттай яг ижил delay-тэй → хамт солигдоно */
+.dots label:nth-child(2) { animation-delay: calc(var(--time) * -0.8); }
+.dots label:nth-child(3) { animation-delay: calc(var(--time) * -0.6); }
+.dots label:nth-child(4) { animation-delay: calc(var(--time) * -0.4); }
+.dots label:nth-child(5) { animation-delay: calc(var(--time) * -0.2); }
+
+@keyframes dot {
+  0%, 16%  { width: 28px; background: #8a8a8a; }   /* идэвхтэй */
+  20%, 96% { width: 10px; background: #fff; }      /* идэвхгүй */
+  100%     { width: 28px; background: #8a8a8a; }
+}
+
+
+/* =========================================================
+   ЦЭГ ДЭЭР ДАРЖ СОЛИХ — JS-гүй (radio + label + :checked)
+   ---------------------------------------------------------
+   <label for="s2"> дээр дарахад нуугдмал <input id="s2"> сонгогдоно.
+   "#s2:checked ~ .slider" гэдэг нь "s2 сонгогдсон бол түүний
+   араас ирж буй .slider-ийг" гэсэн утгатай.
+   ========================================================= */
+.pick {
+  display: none;            /* radio товчийг нууна, цэг нь label */
+}
+
+/* Карт бүрийг бүтэн бүрхсэн үл үзэгдэх label.
+   Баруун талын карт дээр дарвал → дараагийн кино,
+   зүүн талын карт дээр дарвал → өмнөх кино голд гарна. */
+.card-link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;               /* .info-гийн дээр байж дарагдана */
+  cursor: pointer;
+}
+
+/* Цэг/карт дарагдахад автомат гүйлт түр зогсоод сонгосон кино руу зөөлөн шилжинэ.
+   Дараа нь movie.html доторх script тэр киноноос автомат гүйлтийг үргэлжлүүлнэ. */
+.pick:checked ~ .hero-bg,
+.pick:checked ~ .slider .card,
+.pick:checked ~ .dots label {
+  animation: none;
+}
+
+/* ГОЛ — сонгосон кино */
+#s1:checked ~ .slider .card-1,
+#s2:checked ~ .slider .card-2,
+#s3:checked ~ .slider .card-3,
+#s4:checked ~ .slider .card-4,
+#s5:checked ~ .slider .card-5 {
+  transform: translateX(0) scale(1);
+  filter: brightness(1);
+  z-index: 5;
+}
+
+/* БАРУУН 1 — дараагийн кино */
+#s1:checked ~ .slider .card-2,
+#s2:checked ~ .slider .card-3,
+#s3:checked ~ .slider .card-4,
+#s4:checked ~ .slider .card-5,
+#s5:checked ~ .slider .card-1 {
+  transform: translateX(25%) scale(0.8);
+  filter: brightness(0.5);
+  z-index: 4;
+}
+
+/* БАРУУН 2 */
+#s1:checked ~ .slider .card-3,
+#s2:checked ~ .slider .card-4,
+#s3:checked ~ .slider .card-5,
+#s4:checked ~ .slider .card-1,
+#s5:checked ~ .slider .card-2 {
+  transform: translateX(45%) scale(0.6);
+  filter: brightness(0.35);
+  z-index: 3;
+}
+
+/* ЗҮҮН 2 */
+#s1:checked ~ .slider .card-4,
+#s2:checked ~ .slider .card-5,
+#s3:checked ~ .slider .card-1,
+#s4:checked ~ .slider .card-2,
+#s5:checked ~ .slider .card-3 {
+  transform: translateX(-45%) scale(0.6);
+  filter: brightness(0.35);
+  z-index: 3;
+}
+
+/* ЗҮҮН 1 — өмнөх кино */
+#s1:checked ~ .slider .card-5,
+#s2:checked ~ .slider .card-1,
+#s3:checked ~ .slider .card-2,
+#s4:checked ~ .slider .card-3,
+#s5:checked ~ .slider .card-4 {
+  transform: translateX(-25%) scale(0.8);
+  filter: brightness(0.5);
+  z-index: 4;
+}
+
+/* Сонгосон кинонд тохирох арын өнгө */
+#s1:checked ~ .hero-bg { background-color: #3f8f3f; }   /* Loki   */
+#s2:checked ~ .hero-bg { background-color: #0c2d6b; }   /* Thor   */
+#s3:checked ~ .hero-bg { background-color: #8e0e0e; }   /* Batman */
+#s4:checked ~ .hero-bg { background-color: #a8682c; }   /* Dune   */
+#s5:checked ~ .hero-bg { background-color: #0f6e8c; }   /* Avatar */
+
+/* Сонгосон цэг урт, саарал болно */
+#s1:checked ~ .dots label[for="s1"],
+#s2:checked ~ .dots label[for="s2"],
+#s3:checked ~ .dots label[for="s3"],
+#s4:checked ~ .dots label[for="s4"],
+#s5:checked ~ .dots label[for="s5"] {
+  width: 28px;
+  background: #8a8a8a;
+}
+
+
+/* =========================================================
+   КИНОНЫ ЖАГСААЛТ (Marvel, Universal, 20th Century)
+   ========================================================= */
+.row {
+  padding: 22px 0 18px;
+  border-top: 1px solid #ddd;
+}
+
+.row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+}
+
+.row-head h2 {
+  font-size: 34px;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.5px;
+}
+
+.row-head a {
+  font-size: 14px;
+  color: #333;
+}
+
+.row-head a:hover {
+  text-decoration: underline;
+}
+
+/* Хажуу тийш гүйлгэдэг мөр */
+.posters {
+  display: flex;
+  gap: 14px;
+  padding: 16px 40px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 40px;
+  scrollbar-width: thin;              /* нимгэн scrollbar */
+  scrollbar-color: #bbb transparent;  /* гулсагчийн өнгө, арын өнгө */
+}
+
+/* Хуучин Chrome / Safari-д зориулсан scrollbar-ын загвар */
+.posters::-webkit-scrollbar {
+  height: 6px;
+}
+
+.posters::-webkit-scrollbar-thumb {
+  background: #bbb;
+  border-radius: 10px;
+}
+
+.poster {
+  flex: 0 0 190px;
+  aspect-ratio: 2 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ddd;
+  scroll-snap-align: start;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Хулгана очиход постер дээшээ бага зэрэг өргөгдөнө */
+.poster:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================================================
+   УТАС / ЖИЖИГ ДЭЛГЭЦ
+   ========================================================= */
+@media (max-width: 768px) {
+  .hero {
+    --w: 84vw;
+  }
+
+  .header {
+    padding: 0 16px;
+  }
+
+  .logo img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .nav {
+    gap: 16px;
+    padding: 8px 16px;
+    font-size: 11px;
+  }
+
+  .search:focus-within input {
+    width: 100px;
+  }
+
+  .card {
+    border-radius: 16px;
+  }
+
+  .row-head {
+    padding: 0 16px;
+  }
+
+  .row-head h2 {
+    font-size: 26px;
+  }
+
+  .posters {
+    padding: 14px 16px;
+    scroll-padding: 0 16px;
+  }
+
+  .poster {
+    flex-basis: 130px;
+    border-radius: 12px;
+  }
+}

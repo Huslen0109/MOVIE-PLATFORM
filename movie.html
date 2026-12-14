@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Platform</title>
+
+  <!-- Фонт -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="movie.css">
+</head>
+<body>
+
+  <!-- ================= HERO (дээд хэсэг + хөдөлдөг слайдер) ================= -->
+  <section class="hero">
+
+    <!-- Нуугдмал radio товчнууд. Доорх цэг (label) дээр дарахад
+         харгалзах radio нь сонгогдож, CSS тэр киног голд гаргана. -->
+    <input type="radio" name="slide" id="s1" class="pick">
+    <input type="radio" name="slide" id="s2" class="pick">
+    <input type="radio" name="slide" id="s3" class="pick">
+    <input type="radio" name="slide" id="s4" class="pick">
+    <input type="radio" name="slide" id="s5" class="pick">
+
+    <!-- Өнгө нь солигддог арын давхарга -->
+    <div class="hero-bg"></div>
+
+    <!-- Ambient light (YouTube шиг): голд байгаа видеоны өнгө арын гэрэл болж тусна.
+         Доорх script энд видеоны жижиг хувийг зурж, CSS blur нь түүнийг бүдгэрүүлнэ. -->
+    <canvas class="ambient" width="96" height="54"></canvas>
+
+    <!-- Толгой: лого, цэс, хайлт -->
+    <header class="header">
+      <a href="#" class="logo">
+        <img src="images/logo.png" alt="Logo">
+      </a>
+
+      <nav class="nav">
+        <a href="#marvel">MOVIES</a>
+        <a href="#">PROFILE</a>
+        <a href="#">DRAMA</a>
+        <a href="#">HOME</a>
+      </nav>
+
+      <!-- Хайлт: дарахад input нь CSS-ээр сунаж гарч ирнэ -->
+      <label class="search">
+        <input type="text" placeholder="Кино хайх...">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="16.5" y1="16.5" x2="21" y2="21"/>
+        </svg>
+      </label>
+    </header>
+
+    <!-- Слайдер: 5 карт. CSS animation тэднийг ээлж дараалан голд гаргана.
+         Карт бүрийн .card-link (label) дээр дарахад тэр кино голд гарна. -->
+    <div class="slider">
+
+      <div class="card card-1">
+        <label for="s1" class="card-link"></label>
+        <img src="images/loki.jpg" alt="Loki">
+        <video class="card-video" src="videos/loki.mp4"
+               autoplay muted loop playsinline></video>
+        <div class="info">
+          <div class="rating"><span class="imdb">IMDb</span> 8.2/10</div>
+          <h3>LOKI</h3>
+          <p><b>Release date</b> June 9, 2021 (USA)</p>
+          <p><b>Seasons</b> 2</p>
+          <p><b>Distributed by</b> Disney+</p>
+        </div>
+      </div>
+
+      <div class="card card-2">
+        <label for="s2" class="card-link"></label>
+        <!-- Видео: muted + playsinline байж байж browser автоматаар тоглуулна.
+             Ард нь Thor-ын зураг бүдгэрч харагдана (босоо видеоны хоёр тал). -->
+        <img src="images/thor.jpg" alt="Thor: Love and Thunder" class="video-bg">
+        <video class="card-video" src="videos/thor.mp4"
+               autoplay muted loop playsinline></video>
+        <div class="info">
+          <div class="rating"><span class="imdb">IMDb</span> 6.2/10</div>
+          <h3>THOR: LOVE AND THUNDER</h3>
+          <p><b>Release date</b> July 8, 2022 (USA)</p>
+          <p><b>Running time</b> 1h 59m</p>
+          <p><b>Distributed by</b> Walt Disney Studios Motion Pictures</p>
+        </div>
+      </div>
+
+      <div class="card card-3">
+        <label for="s3" class="card-link"></label>
+        <img src="images/batman.jpg" alt="The Batman">
+        <!-- Thor-ынх шиг: .card-video класс нь -90° эргүүлж картыг дүүргэнэ -->
+        <video class="card-video" src="videos/batman.mp4"
+               autoplay muted loop playsinline></video>
+        <div class="info">
+          <div class="rating"><span class="imdb">IMDb</span> 7.8/10</div>
+          <h3>THE BATMAN</h3>
+          <p><b>Release date</b> March 4, 2022 (USA)</p>
+          <p><b>Running time</b> 2h 56m</p>
+          <p><b>Distributed by</b> Warner Bros. Pictures</p>
+        </div>
+      </div>
+
+      <div class="card card-4">
+        <label for="s4" class="card-link"></label>
+        <img src="images/dune.jpg" alt="Dune: Part Two">
+        <!-- Dune-ын видео аль хэдийн хэвтээ тул эргүүлэхгүй (.no-rotate) -->
+        <video class="card-video no-rotate" src="videos/dune.mp4"
+               autoplay muted loop playsinline></video>
+        <div class="info">
+          <div class="rating"><span class="imdb">IMDb</span> 8.5/10</div>
+          <h3>DUNE: PART TWO</h3>
+          <p><b>Release date</b> March 1, 2024 (USA)</p>
+          <p><b>Running time</b> 2h 46m</p>
+          <p><b>Distributed by</b> Warner Bros. Pictures</p>
+        </div>
+      </div>
+`
+      <div class="card card-5">
+        <label for="s5" class="card-link"></label>
+        <img src="images/avatar.jpg" alt="Avatar: The Way of Water">
+        <video class="card-video" src="videos/avatar.mp4"
+               autoplay muted loop playsinline></video>
+        <div class="info">
+          <div class="rating"><span class="imdb">IMDb</span> 7.5/10</div>
+          <h3>AVATAR: THE WAY OF WATER</h3>
+          <p><b>Release date</b> December 16, 2022 (USA)</p>
+          <p><b>Running time</b> 3h 12m</p>
+          <p><b>Distributed by</b> 20th Century Studios</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Доорх 5 цэг: дарахад тухайн кино голд гарна -->
+    <div class="dots">
+      <label for="s1" title="Loki"></label>
+      <label for="s2" title="Thor"></label>
+      <label for="s3" title="Batman"></label>
+      <label for="s4" title="Dune"></label>
+      <label for="s5" title="Avatar"></label>
+    </div>
+  </section>
+
+
+  <!-- ================= КИНОНЫ ЖАГСААЛТУУД ================= -->
+  <main>
+
+    <!-- MARVEL -->
+    <section class="row" id="marvel">
+      <div class="row-head">
+        <h2>MARVEL'S</h2>
+        <a href="#">Бүгдийг харах</a>
+      </div>
+      <div class="posters">
+        <a href="#" class="poster"><img src="images/marvel-1.jpg" alt="Avengers: Endgame"></a>
+        <a href="#" class="poster"><img src="images/marvel-2.jpg" alt="The Avengers"></a>
+        <a href="#" class="poster"><img src="images/marvel-3.jpg" alt="Avengers: Age of Ultron"></a>
+        <a href="#" class="poster"><img src="images/marvel-4.jpg" alt="Avengers: Infinity War"></a>
+        <a href="#" class="poster"><img src="images/marvel-5.jpg" alt="Guardians of the Galaxy"></a>
+        <a href="#" class="poster"><img src="images/marvel-6.jpg" alt="Shang-Chi"></a>
+        <a href="#" class="poster"><img src="images/marvel-7.jpg" alt="Doctor Strange"></a>
+        <a href="#" class="poster"><img src="images/marvel-8.jpg" alt="Black Panther"></a>
+      </div>
+    </section>
+
+    <!-- UNIVERSAL -->
+    <section class="row">
+      <div class="row-head">
+        <h2>Universal studios</h2>
+        <a href="#">Бүгдийг харах</a>
+      </div>
+      <div class="posters">
+        <a href="#" class="poster"><img src="images/universal-1.jpg" alt="Violent Night"></a>
+        <a href="#" class="poster"><img src="images/universal-2.jpg" alt="The Woman in the Yard"></a>
+        <a href="#" class="poster"><img src="images/universal-3.jpg" alt="Other Mommy"></a>
+        <a href="#" class="poster"><img src="images/universal-4.jpg" alt="Wicked: For Good"></a>
+        <a href="#" class="poster"><img src="images/universal-5.jpg" alt="The Odyssey"></a>
+        <a href="#" class="poster"><img src="images/universal-6.jpg" alt="How to Train Your Dragon"></a>
+        <a href="#" class="poster"><img src="images/universal-7.jpg" alt="Jurassic World Rebirth"></a>
+        <a href="#" class="poster"><img src="images/universal-8.jpg" alt="Nobody 2"></a>
+      </div>
+    </section>
+
+    <!-- 20TH CENTURY -->
+    <section class="row">
+      <div class="row-head">
+        <h2>20th Century</h2>
+        <a href="#">Бүгдийг харах</a>
+      </div>
+      <div class="posters">
+        <a href="#" class="poster"><img src="images/century-1.jpg" alt="Send Help"></a>
+        <a href="#" class="poster"><img src="images/century-2.jpg" alt="The Devil Wears Prada 2"></a>
+        <a href="#" class="poster"><img src="images/century-3.jpg" alt="The Dog Stars"></a>
+        <a href="#" class="poster"><img src="images/century-4.jpg" alt="Avatar: Fire and Ash"></a>
+        <a href="#" class="poster"><img src="images/century-5.jpg" alt="Predator: Badlands"></a>
+        <a href="#" class="poster"><img src="images/century-6.jpg" alt="Springsteen: Deliver Me from Nowhere"></a>
+        <a href="#" class="poster"><img src="images/century-7.jpg" alt="The Amateur"></a>
+        <a href="#" class="poster"><img src="images/century-8.jpg" alt="Alien: Romulus"></a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Цэг/карт дээр дарсны дараа автомат гүйлтийг тэр киноноос үргэлжлүүлнэ.
+       CSS ганцаараа "хэсэг хугацааны дараа дахин эхлүүл" гэж чадахгүй тул энэ script хэрэгтэй. -->
+  <script>
+    const hero  = document.querySelector('.hero');
+    const picks = [...document.querySelectorAll('.pick')];
+    const cards = [...document.querySelectorAll('.card')];
+    const dots  = [...document.querySelectorAll('.dots label')];
+    const bg    = document.querySelector('.hero-bg');
+    const time  = parseFloat(getComputedStyle(hero).getPropertyValue('--time'));  // 20 (секунд)
+    let timer;
+
+    picks.forEach((pick, i) => {
+      pick.addEventListener('change', () => {
+        clearTimeout(timer);
+        // 0.7с: картууд сонгосон байрлал руу зөөлөн шилжиж дуусахыг хүлээнэ
+        timer = setTimeout(() => {
+          // Сонгосон кино (i) голд байхаар карт, цэг бүрийн delay-г шинээр тооцно
+          cards.forEach((el, k) => el.style.animationDelay = -((i - k + 5) % 5) / 5 * time + 's');
+          dots.forEach((el, k)  => el.style.animationDelay = -((i - k + 5) % 5) / 5 * time + 's');
+          bg.style.animationDelay = -i / 5 * time + 's';
+          // radio-г буцааж сонгогдоогүй болгоход CSS animation дахин эхэлнэ
+          pick.checked = false;
+        }, 700);
+      });
+    });
+
+
+    // ===== Ambient light =====
+    const ambient = document.querySelector('.ambient');
+    const ctx = ambient.getContext('2d');
+    const W = ambient.width, H = ambient.height;
+
+    // Голд байгаа карт хамгийн том (scale 1) харагддаг → түүний видеог олно
+    function centerVideo() {
+      let best = cards[0], max = 0;
+      cards.forEach(card => {
+        const w = card.getBoundingClientRect().width;
+        if (w > max) { max = w; best = card; }
+      });
+      return best.querySelector('video');
+    }
+
+    function drawAmbient() {
+      const video = centerVideo();
+      if (video && video.readyState >= 2) {
+        ctx.save();
+        // Хуучин зураг дээр бага багаар давхарлаж зурна → слайд солигдоход өнгө зөөлөн шилжинэ
+        ctx.globalAlpha = 0.15;
+        if (video.classList.contains('no-rotate')) {
+          ctx.drawImage(video, 0, 0, W, H);
+        } else {
+          // Карт дээрх шиг -90° эргүүлж зурна
+          ctx.translate(0, H);
+          ctx.rotate(-Math.PI / 2);
+          ctx.drawImage(video, 0, 0, H, W);
+        }
+        ctx.restore();
+      }
+      requestAnimationFrame(drawAmbient);
+    }
+    drawAmbient();
+  </script>
+
+</body>
+</html>
