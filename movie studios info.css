@@ -1,0 +1,50 @@
+* {
+    box-sizing: border-box;
+}
+
+.marvel,
+.universal_studios{    
+    font-family: 'Unbounded', system-ui;
+    font-style: normal;
+    font-weight: 900;
+    padding-bottom: 10px;
+    font-size: 22px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.zuragnuud1,
+.zuragnuud2 {
+    display: flex;
+    gap:15px;
+    padding: 30px 24px;
+    overflow-x:auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width:none;
+}
+
+.zuragnuud1 img,
+.zuragnuud2 img {
+    flex-shrink: 0;
+    width: 180px;
+    height: 260px;
+    object-fit:cover;
+    border-radius: 30px;
+    scroll-snap-align:start;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.zuragnuud1 img:hover,
+.zuragnuud2 img:hover{
+    transform: scale(1.15);
+    z-index: 10;
+}
+
+.zuragnuud1::-webkit-scrollbar,
+.zuragnuud2::-webkit-scrollbar {
+    display:none;
+}
+
