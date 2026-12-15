@@ -1,0 +1,97 @@
+// ===== YouTube-ийн ambient light =====
+// Идэвхтэй (голд байгаа) видеоны кадрыг жижиг canvas дээр байнга зурна.
+// CSS (.ambient) тэр canvas-ийг томруулж blur өгөхөд видеоны өнгө ард нь гэрэл мэт тархана.
+
+// Хоёр canvas: картын ард (.ambient) болон бүх хуудасны ард (.ambient-page)
+const canvases = document.querySelectorAll('.ambient, .ambient-page');
+const contexts = Array.from(canvases).map((c) => c.getContext('2d'));
+const picks = document.querySelectorAll('.pick');          // s1..s5 radio
+const videos = document.querySelectorAll('.slide video');  // ижил дарааллаар
+
+function activeVideo() {
+  const i = Array.from(picks).findIndex((p) => p.checked);
+  return videos[i];
+}
+
+function draw() {
+  const video = activeVideo();
+
+  // readyState >= 2: видеоны кадр бэлэн болсон
+  if (video && video.readyState >= 2) {
+    // Шинэ кадрыг бүрэн биш, 8%-иар нь давхарлаж зурна.
+    // Ингэснээр слайд солигдох үед өнгө огцом биш, зөөлөн шилжинэ.
+    for (const ctx of contexts) {
+      ctx.globalAlpha = 0.08;
+      ctx.drawImage(video, 0, 0, ctx.canvas.width, ctx.canvas.height);
+    }
+  }
+
+  requestAnimationFrame(draw);
+}
+
+requestAnimationFrame(draw);
+
+
+// ===== Видео өөрөө солигдох =====
+// AUTO_MS тутамд дараагийн видео голд гарна. Сүүлийнхийн дараа эхнийх рүү буцна.
+// Хулгана карт дээр байхад зогсоно, хэрэглэгч өөрөө солибол хугацаа дахин эхэлнэ.
+
+const AUTO_MS = 5000;   // 5 секунд
+let timer;
+let paused = false;
+
+function next() {
+  const i = Array.from(picks).findIndex((p) => p.checked);
+  picks[(i + 1) % picks.length].checked = true;
+}
+
+function startAuto() {
+  clearInterval(timer);
+  if (!paused) {
+    timer = setInterval(next, AUTO_MS);
+  }
+}
+
+// Карт эсвэл цэг дээр дарж солиход хугацааг шинээр эхлүүлнэ
+picks.forEach((p) => p.addEventListener('change', startAuto));
+
+// Хулгана карт дээр байхад зогсож, гарахад үргэлжилнэ
+document.querySelectorAll('.slide').forEach((slide) => {
+  slide.addEventListener('mouseenter', () => {
+    paused = true;
+    clearInterval(timer);
+  });
+  slide.addEventListener('mouseleave', () => {
+    paused = false;
+    startAuto();
+  });
+});
+
+startAuto();
+
+
+// ===== Profile самбар =====
+// Navbar-ын Profile дээр дарахад profile.html руу шилжихийн оронд самбар гулсаж гарна.
+// ✕, бараан дэвсгэр эсвэл Esc товч дарахад хаагдана.
+
+function openProfile() {
+  document.body.classList.add('profile-is-open');
+}
+
+function closeProfile() {
+  document.body.classList.remove('profile-is-open');
+}
+
+document.querySelector('.profile-link').addEventListener('click', (e) => {
+  e.preventDefault();          // profile.html руу шилжихгүй
+  openProfile();
+});
+
+document.querySelector('.profile-close').addEventListener('click', closeProfile);
+document.querySelector('.profile-overlay').addEventListener('click', closeProfile);
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeProfile();
+  }
+});

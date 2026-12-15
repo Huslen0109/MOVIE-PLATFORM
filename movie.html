@@ -10,16 +10,33 @@
 
   <div class="top">
 
+    <canvas class="ambient-page" width="32" height="18"></canvas>
+
     <div class="header">
       <div class="logo">
         <img src="LightFlex_logo.png" alt="logo">
       </div>
 
       <div class="nav">
-        <a href="home"><img src="house-solid-full.svg" alt=""><span>Home</span></a>
+        <a href="movie.html"><img src="house-solid-full.svg" alt=""><span>Home</span></a>
         <a href="marvel"><img src="video-solid-full.svg" alt=""><span>Movies</span></a>
-        <a href="genre"><img src="bars-solid-full.svg" alt=""><span>Genre</span></a>
-        <a href="profile"><img src="user-solid-full.svg" alt=""><span>Profile</span></a>
+
+        <div class="nav-item">
+          <a href="#"><img src="bars-solid-full.svg" alt=""><span>Genre</span></a>
+
+          <div class="dropdown">
+            <a href="genre.html#action">Action</a>
+            <a href="genre.html#comedy">Comedy</a>
+            <a href="genre.html#drama">Drama</a>
+            <a href="genre.html#horror">Horror</a>
+            <a href="genre.html#scifi">Sci-Fi</a>
+            <a href="genre.html#romance">Romance</a>
+            <a href="genre.html#animation">Animation</a>
+            <a href="genre.html#fantasy">Fantasy</a>
+          </div>
+        </div>
+
+        <a href="profile.html" class="profile-link"><img src="user-solid-full.svg" alt=""><span>Profile</span></a>
       </div>
 
       <div class="search">
@@ -40,23 +57,50 @@
       <input type="radio" name="slide" id="s5" class="pick">
 
       <div class="slides">
-        <div class="slide" style="--n:0">
+        <canvas class="ambient" width="56" height="32"></canvas>
+
+        <!-- Карт бүр label: дарахад өөрийн radio-г сонгож, голд гарч ирнэ.
+             .slide-info: голын видео дээр хулгана очиход гарч ирэх киноны мэдээлэл -->
+        <label class="slide" for="s1" style="--n:0">
           <video src="videos/batman.mp4" autoplay muted loop playsinline style="object-position: center 20%;"></video>
-          
-        </div>
-        <div class="slide" style="--n:1">
+          <span class="slide-info">
+            <span class="slide-title">Batman</span>
+            <span class="slide-meta"><span>1989</span><span>Action · Crime</span><span>2h 6m</span></span>
+            <span class="slide-desc">Gotham's Dark Knight faces the Joker, a criminal mastermind who wants to take control of the city.</span>
+          </span>
+        </label>
+        <label class="slide" for="s2" style="--n:1">
           <video src="videos/dune.mp4" autoplay muted loop playsinline></video>
-        </div>
-        <div class="slide" style="--n:2">
-          <video src="videos/avatar.mp4" autoplay muted loop playsinline 
-          style="object-position: center 20%;"></video>
-        </div>
-        <div class="slide" style="--n:3">
+          <span class="slide-info">
+            <span class="slide-title">Dune</span>
+            <span class="slide-meta"><span>2021</span><span>Sci-Fi · Adventure</span><span>2h 35m</span></span>
+            <span class="slide-desc">Paul Atreides travels to Arrakis, the most dangerous planet in the universe, to secure his family's future.</span>
+          </span>
+        </label>
+        <label class="slide" for="s3" style="--n:2">
+          <video src="videos/avatar.mp4" autoplay muted loop playsinline style="object-position: center 20%;"></video>
+          <span class="slide-info">
+            <span class="slide-title">Avatar</span>
+            <span class="slide-meta"><span>2009</span><span>Sci-Fi · Adventure</span><span>2h 42m</span></span>
+            <span class="slide-desc">A paralyzed marine on the moon Pandora is torn between following orders and protecting the world he comes to call home.</span>
+          </span>
+        </label>
+        <label class="slide" for="s4" style="--n:3">
           <video src="videos/loki.mp4" autoplay muted loop playsinline></video>
-        </div>
-        <div class="slide" style="--n:4">
+          <span class="slide-info">
+            <span class="slide-title">Loki</span>
+            <span class="slide-meta"><span>2021–2023</span><span>Series · Fantasy</span><span>2 seasons</span></span>
+            <span class="slide-desc">After stealing the Tesseract, Loki is captured by the Time Variance Authority and must help repair the timeline.</span>
+          </span>
+        </label>
+        <label class="slide" for="s5" style="--n:4">
           <video src="videos/thor.mp4" autoplay muted loop playsinline></video>
-        </div>
+          <span class="slide-info">
+            <span class="slide-title">Thor: Ragnarok</span>
+            <span class="slide-meta"><span>2017</span><span>Action · Fantasy</span><span>2h 10m</span></span>
+            <span class="slide-desc">Imprisoned on the other side of the universe, Thor races to return to Asgard and stop Ragnarök.</span>
+          </span>
+        </label>
       </div>
 
       <div class="dots">
@@ -70,5 +114,26 @@
 
   </div>
 
+  <!-- Profile самбар: navbar-ын Profile дээр дарахад баруун талаас гулсаж гарна (movie.js) -->
+  <div class="profile-overlay"></div>
+
+  <aside class="profile-panel">
+    <button class="profile-close" aria-label="Close">&#10005;</button>
+
+    <div class="profile-user">
+      <div class="profile-avatar"><img src="user-solid-full.svg" alt=""></div>
+      <p class="profile-name">Guest</p>
+      <a class="profile-view" href="profile.html">View profile</a>
+    </div>
+
+    <nav class="profile-menu">
+      <a href="#">My List</a>
+      <a href="#">History</a>
+      <a href="#">Settings</a>
+      <a href="#">Log out</a>
+    </nav>
+  </aside>
+
+  <script src="movie.js"></script>
 </body>
 </html>

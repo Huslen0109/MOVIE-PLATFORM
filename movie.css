@@ -30,14 +30,18 @@ body {
   justify-content: flex-end;
 }
 
+/* Icon бүр 130px тогтмол "үүр"-тэй. Hover үед бичиг тэр үүрэн дотроо нээгдэх тул
+   navbar-ийн гадна хүрээ томрохгүй, хөдлөхгүй. */
 .nav {
-  gap: 20px;
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 130px;
+  justify-items: center;
   align-items: center;
-  justify-content: center;
+  column-gap: 6px;
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 50px;
-  padding: 12px 32px;
+  padding: 8px 20px;
   background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -46,11 +50,11 @@ body {
 }
 
 .nav a {
-  font-size: 20px;
+  font-size: 16px;
   text-decoration: none;
   color: black;
   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-  padding: 6px 20px;
+  padding: 4px 14px;
   border-radius: 30px;
   transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
   display: flex;
@@ -63,27 +67,28 @@ body {
   margin-left: 0;
   overflow: hidden;
   white-space: nowrap;
+  line-height: 24px;       /* icon-той ижил өндөр: бичиг гарахад navbar дээш доош сунахгүй */
   transition: max-width 0.4s ease, opacity 0.3s ease, margin-left 0.4s ease;
 }
 
 .nav a:hover span,
 .nav a:focus-visible span {
-  max-width: 150px;
+  max-width: 100px;
   opacity: 1;
-  margin-left: 10px;
+  margin-left: 6px;
 }
 
 .nav a:hover {
   color: white;
   background: rgba(0, 0, 0);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  transform: scale(1.1);
+  transform: scale(1.05);
 }
 
 .nav a img {
   display: block;
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
   transition: filter 0.3s ease;
 }
 
@@ -113,9 +118,9 @@ body {
   cursor: pointer;         /* гар хэлбэртэй курсор */
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 50%;
-  padding: 14px;
-  width: 58px;
-  height: 58px;
+  padding: 11px;
+  width: 44px;
+  height: 44px;
   background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -159,10 +164,10 @@ body {
   opacity: 0;              /* тунгалаг */
   padding: 0;              /* дотор зай 0, эс бөгөөс жаахан хэсэг нь цухуйна */
   margin-right: 0;         /* хаалттай үед icon-оос зай авахгүй */
-  height: 58px;            /* icon-той ижил өндөр */
+  height: 44px;            /* icon-той ижил өндөр */
   outline: none;           /* дарахад гарч ирдэг цэнхэр хүрээг арилгана */
   /* .nav a-тай ижил фонт, өнгө */
-  font-size: 20px;
+  font-size: 16px;
   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
   color: black;
   /* .nav-тай яг ижил шилэн (glass) загвар */
@@ -190,16 +195,66 @@ body {
 }
 
 
-/* ===== Ногоон дэвсгэр (header + hero) ===== */
+/* ===== Header + hero ===== */
+/* Ногоон дэвсгэрийг авсан: оронд нь идэвхтэй видеоны өнгө ард нь гэрэлтэнэ (.ambient) */
 .top {
-  background: linear-gradient(to bottom, #3f8a3f 0%, #6aa86a 55%, #ffffff 100%);
+  position: relative;          /* .ambient-page энэ хэсгийн хэмжээгээр байрлана */
+  isolation: isolate;          /* z-index:-1 гэрэл энэ хэсгийн ард л үлдэнэ */
+  overflow: hidden;            /* гэрэл энэ хэсгээс гадагш гарахгүй */
   padding-top: 20px;
+  padding-bottom: 60px;        /* цэгүүдийн доор гэрэл уусах зай */
+}
+
+/* Хэсгийн доод заагийг зөөлөн уусгана: гэрлийн дээгүүр тунгалагаас цагаан руу шилжих давхарга.
+   Гэрлээс (.ambient, z-index 0) дээр, карт болон цэгүүдээс доор байрлана */
+.top::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 220px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff);
+  z-index: 1;
+  pointer-events: none;
 }
 
 /* ===== Hero ===== */
 .hero {
-  overflow: hidden;            /* захын картууд дэлгэцээс гарвал тайрна */
+  /* Захын картууд дэлгэцээс гарвал зөвхөн хажуу талаас тайрна.
+     Дээш доош тайрахгүй, ингэснээр гэрэл header руу хүртэл тархана */
+  overflow-x: clip;
   padding-top: 10px;
+}
+
+/* Эхний хэсгийг (header + видео) бүтнээр нь дүүргэх ambient light.
+   .top-ийн хэмжээгээр хязгаарлагдана, доорх хэсэг цагаан хэвээр */
+.ambient-page {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* blur хийхэд ирмэг нь цайрдаг тул томруулж, цайрсан ирмэгийг хэсгээс гаргана */
+  transform: scale(1.3);
+  filter: blur(60px) saturate(2.5);
+  opacity: 0.55;               /* хар icon, лого харагдахуйц цайвар байлгана */
+  z-index: -1;                 /* хэсгийн доторх бүх зүйлийн ард */
+  pointer-events: none;
+}
+
+/* YouTube-ийн ambient light: идэвхтэй видеог жижиг canvas дээр зурж (movie.js),
+   томруулж, хүчтэй blur өгөөд картын ард гэрэл мэт тараана */
+.ambient {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--w);             /* .slide-тай ижил хэмжээ */
+  height: var(--h);
+  transform: translate(-50%, -50%) scale(1.6);
+  filter: blur(45px) saturate(3);   /* blur бага → өнгө нь илүү төвлөрч тод харагдана */
+  opacity: 1;
+  z-index: 0;                  /* картуудын ард */
+  pointer-events: none;        /* дарахад саад болохгүй */
 }
 
 .pick {
@@ -213,26 +268,34 @@ body {
 #s5:checked ~ .slides { --i: 4; }
 
 .slides {
+  /* Нүүрний видеоны хэмжээ: энэ хоёр тоог өөрчлөхөд карт, гэрэл хоёулаа дагаж өөрчлөгдөнө */
+  --w: 840px;
+  --h: 480px;
+  /* Ард байгаа картууд хоорондоо хэр зайтай вэ: бага байх тусам голруу шахагдана */
+  --step: 160px;
   position: relative;
-  height: 440px;
+  height: calc(var(--h) + 40px);
 }
 
 .slide {
-  --d: calc(var(--n) - var(--i));
+  /* Төвөөс хэдэн алхам зайтай вэ (-2..2). mod(..., 5) нь 5 картыг цагираг болгоно:
+     дараагийн видео руу шилжихэд зүүн захын карт (-2) баруун захын байранд (+2) очно,
+     тиймээс аль ч видео дээр байсан хоёр талдаа 2, 2 карттай, хязгааргүй эргэнэ */
+  --d: calc(mod(var(--n) - var(--i) + 2, 5) - 2);
   --abs: max(var(--d), calc(var(--d) * -1));
 
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 700px;
-  height: 400px;
-  border: 2px solid #111;
+  width: var(--w);
+  height: var(--h);
   border-radius: 28px;
   overflow: hidden;
+  cursor: pointer;             /* дарж голд гаргаж болно */
 
   transform:
     translate(-50%, -50%)
-    translateX(calc(var(--d) * 180px))
+    translateX(calc(var(--d) * var(--step)))
     scale(calc(1 - var(--abs) * 0.2));
 
   z-index: calc(10 - var(--abs));
@@ -250,28 +313,293 @@ body {
   display: block;
 }
 
+/* ===== Киноны мэдээлэл: голын видео дээр хулгана очиход доороос гарч ирнэ ===== */
+.slide-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 90px 32px 28px;
+  /* доороос дээш бараан → тунгалаг: видео дээр цагаан бичиг тод уншигдана */
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
+  color: white;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;        /* дарахад саад болохгүй */
+}
+
+.slide-title {
+  font-size: 34px;
+  font-weight: bold;
+}
+
+/* Он, төрөл, хугацаа: жижиг шилэн шошгууд */
+.slide-meta {
+  display: flex;
+  gap: 8px;
+}
+
+.slide-meta span {
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.slide-desc {
+  max-width: 560px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Зөвхөн голд байгаа (сонгогдсон) видео дээр хулгана очиход гарна.
+   Ард байгаа картууд голынхоор дарагдсан тул тэдгээрт мэдээлэл гарахгүй */
+#s1:checked ~ .slides .slide[for="s1"]:hover .slide-info,
+#s2:checked ~ .slides .slide[for="s2"]:hover .slide-info,
+#s3:checked ~ .slides .slide[for="s3"]:hover .slide-info,
+#s4:checked ~ .slides .slide[for="s4"]:hover .slide-info,
+#s5:checked ~ .slides .slide[for="s5"]:hover .slide-info {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* ===== Цэгүүд ===== */
 .dots {
+  position: relative;
+  z-index: 2;                  /* гэрэл болон уусах давхаргаас дээр: бүдгэрэхгүй */
   display: flex;
   justify-content: center;
-  gap: 8px;
-  padding: 16px 0 24px;
+  gap: 10px;
+  padding: 20px 0 0;
 }
 
 .dots label {
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
   border-radius: 999px;
-  background: white;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);   /* цайвар хүрээ: бараан гэрэл дээр ч ялгарна */
   cursor: pointer;
   transition: width 0.3s ease, background 0.3s ease;
 }
 
+.dots label:hover {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Идэвхтэй цэг: navbar-ийн hover-той ижил хар, урт */
 #s1:checked ~ .dots label[for="s1"],
 #s2:checked ~ .dots label[for="s2"],
 #s3:checked ~ .dots label[for="s3"],
 #s4:checked ~ .dots label[for="s4"],
 #s5:checked ~ .dots label[for="s5"] {
   width: 40px;
-  background: #999;
+  background: #111;
+}
+
+/* Header-ийг slider-аас дээр гаргана. Үгүй бол цэс картуудын ард нуугдана */
+.header {
+  position: relative;
+  z-index: 100;
+}
+
+/* Genre товч + цэсийн хайрцаг */
+.nav-item {
+  position: relative;          /* цэс энэ хайрцгаас хамааран байрлана */
+}
+
+/* Цэс: анхнаасаа нуугдмал */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 14px);      /* товчноос 14px доор */
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* 2 баганаар */
+  gap: 6px;
+  min-width: 300px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  visibility: hidden;          /* нуугдмал үед дарагдахгүй */
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+/* Товч, цэс хоёрын хоорондох 14px зайд хулгана "унахгүй" байхын тулд үл үзэгдэх гүүр */
+.dropdown::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+
+/* Хулгана очих эсвэл дарахад цэс гарна */
+.nav-item:hover .dropdown,
+.nav-item:focus-within .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Цэсний доторх холбоосууд: .nav a-ийн загварыг дарж бичнэ */
+.nav .dropdown a {
+  font-size: 16px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  justify-content: center;
+}
+
+.nav .dropdown a:hover {
+  background: black;
+  color: white;
+  transform: none;             /* томрохгүй */
+}
+
+
+/* ===== Profile самбар ===== */
+/* Самбар нээгдэх үед ардах хуудсыг бараан болгоно. Дээр нь дарахад самбар хаагдана */
+.profile-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  z-index: 200;                /* header-ээс (100) дээр */
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+/* Баруун талын хөвөгч самбар: анхнаасаа дэлгэцийн гадна (баруун талд) нуугдана */
+.profile-panel {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  bottom: 20px;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 28px;
+  /* .nav-тай ижил шилэн (glass) загвар, гэхдээ уншигдахуйц илүү цагаан */
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  transform: translateX(calc(100% + 40px));
+  visibility: hidden;          /* хаалттай үед Tab товчоор ч хүрэхгүй */
+  z-index: 201;
+  transition: transform 0.4s ease, visibility 0.4s;
+}
+
+/* Нээлттэй үе: body дээр .profile-is-open класс нэмэгдэнэ (movie.js) */
+.profile-is-open .profile-overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+.profile-is-open .profile-panel {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+/* Хаах товч (✕): navbar-ын hover-той ижил хар болно */
+.profile-close {
+  align-self: flex-end;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.profile-close:hover {
+  background: black;
+  color: white;
+}
+
+/* Зураг, нэр, "View profile" */
+.profile-user {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  padding: 20px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.profile-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.profile-name {
+  font-size: 20px;
+}
+
+.profile-view {
+  font-size: 14px;
+  color: black;
+  text-decoration: none;
+  padding: 6px 16px;
+  border-radius: 30px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.profile-view:hover {
+  background: black;
+  color: white;
+}
+
+/* Цэс: .dropdown-ын холбоосуудтай ижил загвар */
+.profile-menu {
+  flex: 1;                     /* самбарын үлдсэн өндрийг эзэлнэ, ингэснээр Log out доор очно */
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-menu a {
+  font-size: 16px;
+  color: black;
+  text-decoration: none;
+  padding: 12px 16px;
+  border-radius: 12px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.profile-menu a:hover {
+  background: black;
+  color: white;
+}
+
+/* "Log out"-ыг хамгийн доор байрлуулна */
+.profile-menu a:last-child {
+  margin-top: auto;
 }
