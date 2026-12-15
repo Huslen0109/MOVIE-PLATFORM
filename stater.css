@@ -1,0 +1,212 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: arial, sans-serif;
+    background: #080A10;
+    color : white;
+}
+
+.login-page{
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 40% 60%;
+}
+.movie-promo {
+    height: 100vh;
+    overflow: hidden;
+}
+
+.movie-poster {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.login-panel {
+    zoom: 1.15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 24px;
+}
+
+.login-panel h1 {
+    line-height: 1.05;
+    text-align: center;
+}
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+    color: white;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+}
+
+.brand-mark {
+    display: block;
+    width: auto;
+    height: 44px;
+}
+.social-login {
+    display: grid;
+    gap: 12px;
+    width: min(100%, 370px);
+    margin: 12px 0;
+}
+.social-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-height: 35px;
+    padding: 6px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: #555;
+    color: white;
+    font-size: 14px;
+    font-weight:  600;
+    cursor: pointer;
+}
+
+.social-button:hover {
+    background: #666;
+}
+
+.social-icon {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.google-icon {
+    background-image: linear-gradient(135deg, #4285f4, #ea4335, #fbbc05, #34a853);
+    background-clip: text;
+    color: transparent;
+}
+
+.facebook-icon {
+    border-radius: 50%;
+    background: #1877f2;
+    color: white;
+}
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: min(100%, 280px);
+    margin: 4px 0 10px;
+    color: #888;
+    font-size: 10px;
+}
+
+.login-divider::before,
+.login-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #2d2d32;
+}
+
+.login-form {
+    width: min(100%, 370px);
+}
+
+.form-field {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.form-field label {
+    color: #aaa;
+    font-size: 10px;
+}
+
+.form-field input {
+    width: 100%;
+    min-height: 32px;
+    padding: 6px 12px;
+    border: 1px solid #383838;
+    border-radius: 999px;
+    background: #1d1d1d;
+    color: white;
+    font-size: 11px;
+}
+
+.form-field input::placeholder {
+    color: #999;
+}
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 38px;
+}
+
+.password-icon {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    display: flex;
+    color: #888;
+    pointer-events: none;
+}
+
+.forgot-password {
+    display: block;
+    width: fit-content;
+    margin-left: auto;
+    margin-bottom: 8px;
+    color: #6c9fc5;
+    font-size: 11px;
+    text-decoration: none;
+}
+.login-button {
+    width: 100%;
+    min-height: 45px;
+    border: 0;
+    border-radius: 999px;
+    background: #456c8c;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background: #527da0;
+}
+
+.register-prompt {
+    margin-top: 8px;
+    text-align: center;
+    color: #999;
+    font-size: 11px;
+    
+}
+
+.register-prompt a {
+    color: #6c9fc5;
+    text-decoration: none;
+}
+
+.register-prompt a:hover {
+    text-decoration: underline;
+}

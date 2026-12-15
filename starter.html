@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lightflix | Welcome Back</title>
+    <link rel="stylesheet" href="stater.css">
+    
+
+</head>
+<body>
+    <div class="login-page">
+        <aside class="movie-promo   " aria-label="Featured movie">
+            <img
+                class="movie-poster"
+                src="videos/avengers_doomsday_poster_5_4k_doom__by_mrandrew7w7_dlfhszb-fullview.jpg"
+                alt="Avengers: Doomsday movie poster"
+            >
+            <p class="poster-tagline">DOOMSDAY IS COMING</p>
+        </aside>
+
+        <main class="login-panel">
+            <a class="brand" href="#" aria-label="Lightflix home">
+                <img class="brand-mark" src="lightflix-logo-original.png" width="208" height="221" alt="">
+                <span>LIGHTFLIX</span>
+            </a>
+
+            <h1>HEY THERE,<br>WELCOME BACK</h1>
+
+            <div class="social-login" aria-label="Social login options">
+                <button class="social-button google-button" type="button">
+                    <span class="social-icon google-icon" aria-hidden="true">G</span>
+                    <span>LOGIN WITH GOOGLE</span>
+                </button>
+                <button class="social-button facebook-button" type="button">
+                    <span class="social-icon facebook-icon" aria-hidden="true">f</span>
+                    <span>LOGIN WITH FACEBOOK</span>
+                </button>
+            </div>
+
+            <div class="login-divider" role="separator">
+                <span>OR LOGIN WITH</span>
+            </div>
+
+            <form class="login-form" autocomplete="off">
+                <div class="form-field">
+                    <label for="fullname">FULLNAME</label>
+                    <input
+                        id="fullname"
+                        name="fullname"
+                        type="text"
+                        placeholder="Enter your name"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="password">PASSWORD</label>
+                    <div class="password-field">
+                        <input
+                            id="password"
+                            name="password"
+                            type="password"
+                            placeholder="Enter your password"
+                            autocomplete="off"
+                            required
+                        >
+                        <span class="password-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+
+                <a class="forgot-password" href="forgot-password.html">forgot password</a>
+                <button class="login-button" type="submit">LOGIN</button>
+            </form>
+
+            <p class="register-prompt">
+                don't have an account?
+                <a href="register.html">Register</a>
+            </p>
+        </main>
+    </div>
+</body>
+</html>
