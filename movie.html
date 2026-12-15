@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="movie_studios_info.css">
   <link rel="stylesheet" href="movie.css">
   <title>LightFlex</title>
 </head>
@@ -19,7 +20,7 @@
 
       <div class="nav">
         <a href="movie.html"><img src="house-solid-full.svg" alt=""><span>Home</span></a>
-        <a href="marvel"><img src="video-solid-full.svg" alt=""><span>Movies</span></a>
+        <a href="#studios"><img src="video-solid-full.svg" alt=""><span>Movies</span></a>
 
         <div class="nav-item">
           <a href="#"><img src="bars-solid-full.svg" alt=""><span>Genre</span></a>
@@ -80,7 +81,7 @@
         <label class="slide" for="s3" style="--n:2">
           <video src="videos/avatar.mp4" autoplay muted loop playsinline style="object-position: center 20%;"></video>
           <span class="slide-info">
-            <span class="slide-title">Avatar</span>
+            <span class="slide-title">Avatar: Way of water</span>
             <span class="slide-meta"><span>2009</span><span>Sci-Fi · Adventure</span><span>2h 42m</span></span>
             <span class="slide-desc">A paralyzed marine on the moon Pandora is torn between following orders and protecting the world he comes to call home.</span>
           </span>
@@ -113,6 +114,37 @@
     </div>
 
   </div>
+
+  <!-- Кино студиуд (movie_studios_info.html-ээс). Доош гүйлгэхэд зөөлөн гарч ирнэ (movie.js):
+       .reveal — гарчиг, зураас бүр; .reveal-row — мөрийн зургууд нэг нэгээрээ дараалан.
+       id="studios": navbar-ын Movies дээр дарахад энд гүйлгэнэ -->
+  <section class="studios" id="studios">
+    <hr class="reveal">
+    <div class="marvel reveal">MARVEL's</div>
+    <div class="zuragnuud1 reveal-row">
+      <div><img src="photos/zurg1.1.jpg" alt=""></div>
+      <div><img src="photos/zurg1.2.jpg" alt=""></div>
+      <div><img src="photos/zurg1.3.jpg" alt=""></div>
+      <div><img src="photos/zurg1.4.jpg" alt=""></div>
+      <div><img src="photos/zurg1.5.jpg" alt=""></div>
+      <div><img src="photos/zurg1.6.jpg" alt=""></div>
+      <div><img src="photos/zurg1.7.jpg" alt=""></div>
+      <div><img src="photos/zurg1.8.jpg" alt=""></div>
+    </div>
+
+    <hr class="reveal">
+    <div class="universal_studios reveal">Universal studios</div>
+    <div class="zuragnuud2 reveal-row">
+      <div><img src="photos/zurg2.1.jpg" alt=""></div>
+      <div><img src="photos/zurg2.2.jpg" alt=""></div>
+      <div><img src="photos/zurg2.3.jpg" alt=""></div>
+      <div><img src="photos/zurg2.4.jpg" alt=""></div>
+      <div><img src="photos/zurg2.5.jpg" alt=""></div>
+      <div><img src="photos/zurg2.6.jpg" alt=""></div>
+      <div><img src="photos/zurg2.7.jpg" alt=""></div>
+      <div><img src="photos/zurg2.8.jpg" alt=""></div>
+    </div>
+  </section>
 
   <!-- Profile самбар: navbar-ын Profile дээр дарахад баруун талаас гулсаж гарна (movie.js) -->
   <div class="profile-overlay"></div>

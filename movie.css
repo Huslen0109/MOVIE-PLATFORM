@@ -4,6 +4,11 @@
   box-sizing: border-box;
 }
 
+/* Хуудас доторх холбоос (жишээ нь Movies → #studios) дээр дарахад үсрэхгүй, зөөлөн гүйлгэнэ */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: "Archivo", Arial, sans-serif;
   background: white;
@@ -602,4 +607,56 @@ body {
 /* "Log out"-ыг хамгийн доор байрлуулна */
 .profile-menu a:last-child {
   margin-top: auto;
+}
+
+
+/* ===== Кино студиуд (movie_studios_info.css-ийн загвар дээр) ===== */
+.studios {
+  padding-bottom: 60px;
+}
+
+/* Дээрх * { margin: 0; padding: 0 } зураасыг гарчигт наалдуулдаг тул зай буцааж өгнө */
+.studios hr {
+  margin: 20px 24px;
+}
+
+/* Гарчгийг зургуудын эхлэлтэй (24px) нэг шугамд байлгана */
+.studios .marvel,
+.studios .universal_studios {
+  padding-left: 24px;
+}
+
+/* ===== Доош гүйлгэхэд зөөлөн гарч ирэх ===== */
+/* Анхнаасаа тунгалаг, 40px доор байна. Дэлгэцэнд орж ирэхэд movie.js .is-visible нэмж,
+   байрандаа зөөлөн дээш гарч ирнэ */
+.reveal,
+.reveal-row > div {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+/* Мөрийн зургууд нэг нэгээрээ, 80ms зайтай дараалан гарна (--k: зургийн дугаар, movie.js) */
+.reveal-row > div {
+  transition-delay: calc(var(--k, 0) * 80ms);
+}
+
+.reveal.is-visible,
+.reveal-row.is-visible > div {
+  opacity: 1;
+  transform: none;
+}
+
+/* Хөдөлгөөн багасгах тохиргоотой хэрэглэгчид шууд харагдана, гүйлгэлт ч шууд үсэрнэ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal-row > div {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

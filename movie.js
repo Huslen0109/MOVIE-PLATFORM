@@ -95,3 +95,26 @@ document.addEventListener('keydown', (e) => {
     closeProfile();
   }
 });
+
+
+// ===== Доош гүйлгэхэд студиудын хэсэг зөөлөн гарч ирэх =====
+// .reveal (гарчиг, зураас) болон .reveal-row (зургийн мөр) дэлгэцэнд орж ирэхэд .is-visible нэмнэ.
+// Хөдөлгөөнийг өөрөө CSS хийнэ (movie.css: "Доош гүйлгэхэд зөөлөн гарч ирэх").
+
+// Мөр бүрийн зургуудад дугаар (--k) өгнө: CSS үүгээр зургуудыг дараалан гаргана
+document.querySelectorAll('.reveal-row').forEach((row) => {
+  Array.from(row.children).forEach((card, i) => card.style.setProperty('--k', i));
+});
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);   // нэг гарсны дараа дахин нуугдахгүй
+    }
+  });
+}, {
+  rootMargin: '0px 0px -60px 0px'   // дэлгэцийн доод ирмэгээс 60px дээш орж ирэхэд гарна
+});
+
+document.querySelectorAll('.reveal, .reveal-row').forEach((el) => revealObserver.observe(el));
