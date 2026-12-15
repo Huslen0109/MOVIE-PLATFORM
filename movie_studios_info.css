@@ -1,16 +1,13 @@
-* {
-    box-sizing: border-box;
-}
+/* movie.html-ийн студиудын хэсгийн загвар (box-sizing-ийг movie.css-ийн * дүрэм өгнө) */
 
 .marvel,
-.universal_studios{    
+.universal_studios{
     font-family: 'Unbounded', system-ui;
     font-style: normal;
     font-weight: 900;
     padding-bottom: 10px;
     font-size: 22px;
     white-space: nowrap;
-    flex-shrink: 0;
 }
 
 .zuragnuud1,
@@ -48,4 +45,3 @@
 .zuragnuud2::-webkit-scrollbar {
     display:none;
 }
-
