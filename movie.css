@@ -561,7 +561,7 @@ body {
   font-size: 20px;
 }
 
-.profile-view {
+.view-profile {
   font-size: 14px;
   color: black;
   text-decoration: none;
@@ -571,7 +571,7 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.profile-view:hover {
+.view-profile:hover {
   background: black;
   color: white;
 }

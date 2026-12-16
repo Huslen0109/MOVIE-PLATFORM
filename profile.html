@@ -1,16 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-  <link rel="stylesheet" href="profile.css">
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Lightflix</title>
+
+    <link rel="stylesheet" href="profile.css">
 </head>
+
 <body>
-  <div class="header">
-    <div>
-      <p>asdf asdf asdf</p>
-    </div>
-  </div>
+
+    <header class="navbar">
+        <a href="movie.html" class="back-btn">
+            &#8592; Back
+        </a>
+
+        <img
+            src="icons/lightflix-profile-logo.png"
+            class="logo"
+            alt="Lightflix"
+        >
+    </header>
+
+    <main class="profile-container">
+
+        <div class="page-heading">
+            <h1>My Profile</h1>
+            <p>Manage your account and personal information.</p>
+        </div>
+
+        <section class="profile-card">
+
+            <div class="profile-header">
+
+                <div class="avatar-container">
+
+                    <img id="avatarImage" hidden alt="Profile">
+
+                    <svg id="defaultAvatar"
+                         viewBox="0 0 64 64">
+                        <circle cx="32" cy="19" r="12"/>
+                        <path d="M11 57 V51 A21 21 0 0 1 53 51 V57 Z"/>
+                    </svg>
+
+                    <label for="avatarInput" class="avatar-edit">
+                        &#9998;
+                    </label>
+
+                    <input
+                        type="file"
+                        id="avatarInput"
+                        accept="image/*"
+                        hidden
+                    >
+
+                </div>
+
+                <div class="user-info">
+                    <h2 id="profileName">Guest</h2>
+                    <p>Lightflix Member</p>
+                </div>
+
+                <button id="editBtn" class="edit-btn">
+                    Edit Profile
+                </button>
+
+            </div>
+
+            <hr>
+
+            <div class="section-heading">
+                <h2>Personal information</h2>
+                <p>Update your personal details.</p>
+            </div>
+
+            <form id="profileForm">
+
+                <div class="input-group">
+                    <label for="name">Display name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        value="Guest"
+                        maxlength="40"
+                        required
+                        disabled
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        disabled
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="language">Language</label>
+
+                    <select id="language" disabled>
+                        <option value="en">English</option>
+                        <option value="mn">Mongolian</option>
+                    </select>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="button" id="cancelBtn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" id="saveBtn" disabled>
+                        Save Changes
+                    </button>
+                </div>
+
+                <p id="message" role="status"></p>
+
+            </form>
+
+        </section>
+
+        <section class="statistics">
+
+            <div class="stat-card">
+                <h2>0</h2>
+                <p>Movies watched</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>0</h2>
+                <p>My List</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>0h</h2>
+                <p>Watch time</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="profile.js"></script>
+
 </body>
 </html>
