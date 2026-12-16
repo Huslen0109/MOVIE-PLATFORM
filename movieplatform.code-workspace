@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"path": "../../Downloads/avengers"
+		},
+		{
+			"path": "../../Downloads/universa; studio"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "movieplatform"
+	}
+}
