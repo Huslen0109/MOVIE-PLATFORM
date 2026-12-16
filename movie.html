@@ -6,6 +6,7 @@
   <link rel="stylesheet" href="movie_studios_info.css">
   <link rel="stylesheet" href="movie.css">
   <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="movie-modal.css">
   <title>LightFlex</title>
   <link rel="icon" type="image/png" href="icons/lightflix-logo-original.png">
 </head>
@@ -161,8 +162,13 @@
     <hr class="reveal">
     <div class="universal_studios reveal">Universal studios</div>
     <div class="zuragnuud reveal-row">
-      <div class = "zurg"><img src="photos/zurg2.1.jpg" alt="">
-        <div class = "ner">Violent Night2<p>(2026)</p></div>
+      <div class = "zurg"
+        data-genre="Action · Comedy"
+        data-time="3h 1m"
+        data-desc="Santa loses touch with the meaning of Christmas and ends up on the naughty list without his powers. Stuck in a struggling mall community, he has to suit up again to stop a ruthless gangster terrorizing the area."
+        data-trailer="https://youtu.be/FmM2giDwLAE?si=zrcR2YgBaKXPFd1d">
+        <img src="photos/zurg2.1.jpg" alt="">
+        <div class = "ner">Violent Night 2<p>(2026)</p></div>
       </div>
       <div class = "zurg"><img src="photos/zurg2.2.jpg" alt="">
         <div class = "ner">Focker In-Law<p>(2026)</p></div>
@@ -215,66 +221,81 @@
       <a href="#">Log out</a>
     </nav>
   </aside>
+  <div class="movie-modal">
+    <div class="modal-box">
+      <button class="modal-close" aria-label="Close">&#10005;</button>
+      <img class="modal-poster" src="" alt="">
+      <div class="modal-info">
+        <h2 class="modal-title"></h2>
+        <div class="modal-meta">
+          <span class="modal-year"></span>
+          <span class="modal-genre"></span>
+          <span class="modal-time"></span>
+        </div>
+        <p class="modal-desc"></p>
+        <a class="modal-trailer" href="#" target="_blank" rel="noopener">&#9654;Watch Trailer</a>
+      </div>
+    </div>
+  </div>
 
+    <footer class="lf-footer">
+
+      <div class="lf-logo">
+          <img src="icons/lightflix-footer-logo.png" alt="LightFlix">
+      </div>
+
+      <div class="lf-container">
+
+          <div class="lf-column">
+              <h2>Explore</h2>
+              <a href="starter.html">Home</a>
+              <a href="movie.html">Movies</a>
+              <a href="#">Drama</a>
+              <a href="#">Trending</a>
+              <a href="#">New Releases</a>
+          </div>
+
+          <div class="lf-column">
+              <h2>Genres</h2>
+              <a href="#">Action</a>
+              <a href="#">Adventure</a>
+              <a href="#">Sci-Fi</a>
+              <a href="#">Comedy</a>
+              <a href="#">Horror</a>
+          </div>
+
+          <div class="lf-column">
+              <h2>LightFlix</h2>
+              <a href="#">About us</a>
+              <a href="#">Contact us</a>
+              <a href="#">Help Center</a>
+              <a href="#">FAQ</a>
+          </div>
+
+          <div class="lf-column">
+              <h2>Connect</h2>
+              <a href="#">Instagram</a>
+              <a href="#">Facebook</a>
+              <a href="#">Youtube</a>
+              <a href="#">TikTok</a>
+          </div>
+
+      </div>
+
+      <div class="lf-bottom">
+
+          <div class="lf-policy">
+              <a href="#">Privacy Policy</a>
+              <a href="#">Terms of Use</a>
+              <a href="#">Cookies</a>
+          </div>
+
+          <p>© 2026 Lightflix. All rights reserved.</p>
+
+      </div>
+
+  </footer>
   <script src="movie.js"></script>
+  <script src="movie-modal.js"></script>
 </body>
-
-<footer class="lf-footer">
-
-    <div class="lf-logo">
-        <img src="icons/lightflix-footer-logo.png" alt="LightFlix">
-    </div>
-
-    <div class="lf-container">
-
-        <div class="lf-column">
-            <h2>Explore</h2>
-            <a href="starter.html">Home</a>
-            <a href="movie.html">Movies</a>
-            <a href="#">Drama</a>
-            <a href="#">Trending</a>
-            <a href="#">New Releases</a>
-        </div>
-
-        <div class="lf-column">
-            <h2>Genres</h2>
-            <a href="#">Action</a>
-            <a href="#">Adventure</a>
-            <a href="#">Sci-Fi</a>
-            <a href="#">Comedy</a>
-            <a href="#">Horror</a>
-        </div>
-
-        <div class="lf-column">
-            <h2>LightFlix</h2>
-            <a href="#">About us</a>
-            <a href="#">Contact us</a>
-            <a href="#">Help Center</a>
-            <a href="#">FAQ</a>
-        </div>
-
-        <div class="lf-column">
-            <h2>Connect</h2>
-            <a href="#">Instagram</a>
-            <a href="#">Facebook</a>
-            <a href="#">Youtube</a>
-            <a href="#">TikTok</a>
-        </div>
-
-    </div>
-
-    <div class="lf-bottom">
-
-        <div class="lf-policy">
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Use</a>
-            <a href="#">Cookies</a>
-        </div>
-
-        <p>© 2026 Lightflix. All rights reserved.</p>
-
-    </div>
-
-</footer>
-
 </html>
