@@ -10,50 +10,61 @@
     white-space: nowrap;
 }
 
-.zuragnuud1,
-.zuragnuud2 {
+.zuragnuud {
     display: flex;
+    align-items:flex-start;
     gap:15px;
-    padding: 30px 24px;
+    padding: 16px 24px 20px;
     overflow-x:auto;
+    overflow-y: hidden;
     scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
     scroll-padding: 0 24px;   /* snap зүүн талын 24px зайг идэхгүй: эхний зураг ирмэгт наалдахгүй */
     scrollbar-width:none;
 }
 
-.zuragnuud1 img,
-.zuragnuud2 img {
-    flex-shrink: 0;
+
+.zuragnuud img {
     width: 180px;
     height: 260px;
     object-fit:cover;
     border-radius: 30px;
-    scroll-snap-align:start;
-    cursor: pointer;
-    position: relative;
-    transition: transform 0.3s ease;
+    display: block;
+    transform-origin:bottom center;
+    transition: scale 0.3s ease, box-shadow 0.3s ease;
 }
 
-.zuragnuud1 img:hover,
-.zuragnuud2 img:hover{
-    transform: scale(1.15);
-    z-index: 10;
-}
-
-.zuragnuud1::-webkit-scrollbar,
-.zuragnuud2::-webkit-scrollbar {
+.zuragnuud::-webkit-scrollbar {
     display:none;
 }
 
 .zurg {
+    display:flex;
     flex-direction: column;
+    align-items: center;
+    flex:0 0 180px;
+    scroll-snap-align: start;
     text-align: center;
+    position:relative;
+    cursor: pointer;
 }
 
-
+.zurg:hover img {
+    scale: 1.05;
+    box-shadow:0 10px 20px rgba(0, 0, 0, 0.35);
+}
+.zurg:hover{
+    z-index: 10;
+}
 
 .ner {
-    text-align: center;
+    margin-top: 10px;
     font-weight: 550;
+    line-height:1.3;
+}
+
+.ner p {
+    margin: 2px 0 0;
+    font-weight: 550;
+    opacity: 0.7;
 }

@@ -626,19 +626,23 @@ body {
 .reveal,
 .reveal-row > div {
   opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  translate: 0 40px;
+  transition: opacity 0.7s ease, translate 0.7s ease;
 }
 
 /* Мөрийн зургууд нэг нэгээрээ, 80ms зайтай дараалан гарна (--k: зургийн дугаар, movie.js) */
 .reveal-row > div {
-  transition-delay: calc(var(--k, 0) * 80ms);
+  --delay: calc(var(--k, 0) * 80ms);
+  transition:
+  opacity 0.7s ease var(--delay),
+  translate 0.7s ease var(--delay),
+  scale 0.3s ease;
 }
 
 .reveal.is-visible,
 .reveal-row.is-visible > div {
   opacity: 1;
-  transform: none;
+  translate: none;
 }
 
 /* Хөдөлгөөн багасгах тохиргоотой хэрэглэгчид шууд харагдана, гүйлгэлт ч шууд үсэрнэ */
@@ -650,7 +654,7 @@ body {
   .reveal,
   .reveal-row > div {
     opacity: 1;
-    transform: none;
+    translate: none;
     transition: none;
   }
 }
