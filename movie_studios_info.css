@@ -45,3 +45,15 @@
 .zuragnuud2::-webkit-scrollbar {
     display:none;
 }
+
+.zurg {
+    flex-direction: column;
+    text-align: center;
+}
+
+
+
+.ner {
+    text-align: center;
+    font-weight: 550;
+}
