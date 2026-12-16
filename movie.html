@@ -10,46 +10,48 @@
 </head>
 <body>
 
+  <!-- Header .top-оос гадна байна: sticky нь эцэг элементийнхээ хүрээнд л наалддаг тул
+       body-гийн шууд хүүхэд байж байж бүх хуудсаар дагаж гүйнэ -->
+  <div class="header">
+    <div class="logo">
+      <img src="icons/LightFlex_logo.png" alt="logo">
+    </div>
+
+    <div class="nav">
+      <a href="movie.html"><img src="icons/house-solid-full.svg" alt=""><span>Home</span></a>
+      <a href="#studios"><img src="icons/video-solid-full.svg" alt=""><span>Movies</span></a>
+
+      <div class="nav-item">
+        <a href="#"><img src="icons/bars-solid-full.svg" alt=""><span>Genre</span></a>
+
+        <div class="dropdown">
+          <a href="genre.html#action">Action</a>
+          <a href="genre.html#comedy">Comedy</a>
+          <a href="genre.html#drama">Drama</a>
+          <a href="genre.html#horror">Horror</a>
+          <a href="genre.html#scifi">Sci-Fi</a>
+          <a href="genre.html#romance">Romance</a>
+          <a href="genre.html#animation">Animation</a>
+          <a href="genre.html#fantasy">Fantasy</a>
+        </div>
+      </div>
+
+      <a href="profile.html" class="profile-link"><img src="icons/user-solid-full.svg" alt=""><span>Profile</span></a>
+    </div>
+
+    <div class="search">
+      <div class="search-box">
+        <input type="text" id="search-input" class="search-input" placeholder="Search..">
+        <label for="search-input">
+          <img src="icons/magnifying-glass-solid-full.svg" alt="search">
+        </label>
+      </div>
+    </div>
+  </div>
+
   <div class="top">
 
     <canvas class="ambient-page" width="32" height="18"></canvas>
-
-    <div class="header">
-      <div class="logo">
-        <img src="icons/LightFlex_logo.png" alt="logo">
-      </div>
-
-      <div class="nav">
-        <a href="movie.html"><img src="icons/house-solid-full.svg" alt=""><span>Home</span></a>
-        <a href="#studios"><img src="icons/video-solid-full.svg" alt=""><span>Movies</span></a>
-
-        <div class="nav-item">
-          <a href="#"><img src="icons/bars-solid-full.svg" alt=""><span>Genre</span></a>
-
-          <div class="dropdown">
-            <a href="genre.html#action">Action</a>
-            <a href="genre.html#comedy">Comedy</a>
-            <a href="genre.html#drama">Drama</a>
-            <a href="genre.html#horror">Horror</a>
-            <a href="genre.html#scifi">Sci-Fi</a>
-            <a href="genre.html#romance">Romance</a>
-            <a href="genre.html#animation">Animation</a>
-            <a href="genre.html#fantasy">Fantasy</a>
-          </div>
-        </div>
-
-        <a href="profile.html" class="profile-link"><img src="icons/user-solid-full.svg" alt=""><span>Profile</span></a>
-      </div>
-
-      <div class="search">
-        <div class="search-box">
-          <input type="text" id="search-input" class="search-input" placeholder="Search..">
-          <label for="search-input">
-            <img src="icons/magnifying-glass-solid-full.svg" alt="search">
-          </label>
-        </div>
-      </div>
-    </div>
 
     <div class="hero">
       <input type="radio" name="slide" id="s1" class="pick">

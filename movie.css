@@ -7,6 +7,8 @@
 /* Хуудас доторх холбоос (жишээ нь Movies → #studios) дээр дарахад үсрэхгүй, зөөлөн гүйлгэнэ */
 html {
   scroll-behavior: smooth;
+  /* Sticky header гүйлгэж очсон хэсгийн (#studios) гарчгийг далдлахгүй: header-ийн өндрөөр зай авна */
+  scroll-padding-top: calc(11vh + 30px);
 }
 
 body {
@@ -16,10 +18,13 @@ body {
   overflow-x: hidden;
 }
 
-/* position + z-index: header-ийг slider-аас дээр гаргана. Үгүй бол цэс картуудын ард нуугдана */
+/* sticky: хуудсыг доош гүйлгэхэд header дээд талаасаа 10px зайтай наалдаж үлдэнэ.
+   z-index: header-ийг slider болон бусад хэсгээс дээр гаргана. Үгүй бол цэс картуудын ард нуугдана */
 .header {
-  position: relative;
+  position: sticky;
+  top: 10px;
   z-index: 100;
+  margin-top: 20px;            /* хуудасны дээд талаас анхны зай (өмнө нь .top-ийн padding-top байсан) */
   display: flex;
   color: black;
   justify-content: space-between;
@@ -199,7 +204,10 @@ body {
   position: relative;          /* .ambient-page энэ хэсгийн хэмжээгээр байрлана */
   isolation: isolate;          /* z-index:-1 гэрэл энэ хэсгийн ард л үлдэнэ */
   overflow: hidden;            /* гэрэл энэ хэсгээс гадагш гарахгүй */
-  padding-top: 20px;
+  /* Header одоо .top-оос гадна тул .top-г header-ийн ард хуудасны оройг хүртэл дээш сунгана:
+     гэрэл header-ийн ард хэвээр тархана. 11vh = логоны өндөр, 40px = 20px дээд зай + нөөц */
+  margin-top: calc(-11vh - 40px);
+  padding-top: calc(11vh + 40px);
   padding-bottom: 60px;        /* цэгүүдийн доор гэрэл уусах зай */
 }
 
