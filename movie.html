@@ -164,13 +164,10 @@
     <hr class="reveal">
     <div class="universal_studios reveal">Universal studios</div>
     <div class="zuragnuud reveal-row">
-      <div class = "zurg"
-        data-genre="Action · Comedy"
-        data-time="3h 1m"
-        data-desc="Santa loses touch with the meaning of Christmas and ends up on the naughty list without his powers. Stuck in a struggling mall community, he has to suit up again to stop a ruthless gangster terrorizing the area."
-        data-trailer="https://youtu.be/FmM2giDwLAE?si=zrcR2YgBaKXPFd1d">
-        <img src="photos/zurg2.1.jpg" alt="">
+      <div class = "zurg">
+      <img src="photos/zurg2.1.jpg" alt="">
         <div class = "ner">Violent Night 2<p>(2026)</p></div>
+        <button class = "zurg-open" popovertarget="violent-night-2" aria-label = "Violent Night 2"></button>
       </div>
       <div class = "zurg"><img src="photos/zurg2.2.jpg" alt="">
         <div class = "ner">Focker In-Law<p>(2026)</p></div>
@@ -223,20 +220,17 @@
       <a href="#">Log out</a>
     </nav>
   </aside>
-  <div class="movie-modal">
-    <div class="modal-box">
-      <button class="modal-close" aria-label="Close">&#10005;</button>
-      <img class="modal-poster" src="" alt="">
-      <div class="modal-info">
-        <h2 class="modal-title"></h2>
-        <div class="modal-meta">
-          <span class="modal-year"></span>
-          <span class="modal-genre"></span>
-          <span class="modal-time"></span>
-        </div>
-        <p class="modal-desc"></p>
-        <a class="modal-trailer" href="#" target="_blank" rel="noopener">&#9654;Watch Trailer</a>
+  <div id="violent-night-2" class="movie-modal" popover>
+    <button class="modal-close" popovertargetaction="hide" aria-label = "Close">&#10005;</button>
+    <img class="modal-poster" src="photos/zurg2.1.jpg" alt="Violent Night 2">
+    <div class="modal-info">
+      <h2 class="modal-title">Violent Night 2</h2>
+      <div class="modal-meta">
+        <span>2026</span>
+        <span>Action · Comedy</span>
       </div>
+      <p class="modal-desc">Santa loses touch with the meaning of Christmas and ends up on the naughty list without his powers. Stuck in a struggling mall community, he has to suit up again to stop a ruthless gangster terrorizing the area.</p>
+      <a class="modal-trailer" href="https://youtu.be/FmM2giDwLAE?si=zrcR2YgBaKXPFd1d" target="_blank" rel="noopener">&#9654; Watch Trailer</a>
     </div>
   </div>
 
@@ -300,6 +294,5 @@
 
   </footer>
   <script src="js/movie.js"></script>
-  <script src="js/movie-modal.js"></script>
 </body>
 </html>
