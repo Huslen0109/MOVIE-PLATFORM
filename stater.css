@@ -151,24 +151,6 @@ body{
 .form-field input::placeholder {
     color: #999;
 }
-.password-field {
-    position: relative;
-}
-
-.password-field input {
-    padding-right: 38px;
-}
-
-.password-icon {
-    position: absolute;
-    top: 50%;
-    right: 12px;
-    transform: translateY(-50%);
-    display: flex;
-    color: #888;
-    pointer-events: none;
-}
-
 .forgot-password {
     display: block;
     width: fit-content;

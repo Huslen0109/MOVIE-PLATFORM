@@ -30,6 +30,7 @@ button, input, select {
 }
 
 .logo {
+    display: block;   /* <a> дотор байхад доод талд нь илүү зай үүсэхээс сэргийлнэ */
     width: 145px;
     object-fit: contain;
 }
