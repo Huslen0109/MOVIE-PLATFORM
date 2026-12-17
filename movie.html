@@ -127,8 +127,14 @@
        id="studios": navbar-ын Movies дээр дарахад энд гүйлгэнэ -->
   <section class="studios" id="studios">
     <hr class="reveal">
-    <div class="marvel reveal">MARVEL's</div>
-    <div class="zuragnuud reveal-row">
+    <div class="studio-heading reveal">
+      <div class="marvel" id="marvel-title">MARVEL's</div>
+      <div class="studio-controls" role="group" aria-label="MARVEL movie navigation" hidden>
+        <button type="button" class="studio-scroll" aria-label="Scroll MARVEL movies left" aria-controls="marvel-movies" data-scroll="prev" disabled><span aria-hidden="true">&#8249;</span></button>
+        <button type="button" class="studio-scroll" aria-label="Scroll MARVEL movies right" aria-controls="marvel-movies" data-scroll="next" disabled><span aria-hidden="true">&#8250;</span></button>
+      </div>
+    </div>
+    <div class="zuragnuud reveal-row" id="marvel-movies" role="group" aria-labelledby="marvel-title">
       <div class = "zurg"><img src="photos/zurg1_1.jpg" alt="">
         <div class = "ner">Avengers: Endgame<p>(2019)</p></div>
       </div>
@@ -162,10 +168,16 @@
     </div>
 
     <hr class="reveal">
-    <div class="universal_studios reveal">Universal studios</div>
-    <div class="zuragnuud reveal-row">
+    <div class="studio-heading reveal">
+      <div class="universal_studios" id="universal-title">Universal studios</div>
+      <div class="studio-controls" role="group" aria-label="Universal movie navigation" hidden>
+        <button type="button" class="studio-scroll" aria-label="Scroll Universal movies left" aria-controls="universal-movies" data-scroll="prev" disabled><span aria-hidden="true">&#8249;</span></button>
+        <button type="button" class="studio-scroll" aria-label="Scroll Universal movies right" aria-controls="universal-movies" data-scroll="next" disabled><span aria-hidden="true">&#8250;</span></button>
+      </div>
+    </div>
+    <div class="zuragnuud reveal-row" id="universal-movies" role="group" aria-labelledby="universal-title">
       <div class = "zurg">
-      <img src="photos/zurg2.1.jpg" alt="">
+        <img src="photos/zurg2.1.jpg" alt="">
         <div class = "ner">Violent Night 2<p>(2026)</p></div>
         <button class = "zurg-open" popovertarget="violent-night-2" aria-label = "Violent Night 2"></button>
       </div>

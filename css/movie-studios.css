@@ -10,6 +10,61 @@
     white-space: nowrap;
 }
 
+.studio-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 24px 10px;
+}
+
+.studios .studio-heading > div:first-child {
+    min-width: 0;
+    padding: 0;
+    white-space: normal;
+}
+
+.studio-controls {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+}
+
+.studio-controls[hidden] {
+    display: none;
+}
+
+.studio-scroll {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    background: #fff;
+    color: #111;
+    font: 32px / 1 Arial, sans-serif;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.studio-scroll:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.studio-scroll:focus-visible {
+    outline: 3px solid #456c8c;
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    .studio-scroll:hover:not(:disabled) {
+        background: #111;
+        color: #fff;
+    }
+}
+
 .zuragnuud {
     display: flex;
     align-items:flex-start;
@@ -85,6 +140,10 @@
 
 /* ===== Гар утас: дэлгэцэнд 2.5 орчим постер харагдана, үлдсэнийг нь хажуу тийш гүйлгэнэ ===== */
 @media (max-width: 600px) {
+    .studio-heading {
+        padding-inline: 16px;
+    }
+
     .marvel,
     .universal_studios {
         font-size: 18px;
@@ -109,5 +168,11 @@
     .ner {
         margin-top: 8px;
         font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .zuragnuud {
+        scroll-behavior: auto;
     }
 }

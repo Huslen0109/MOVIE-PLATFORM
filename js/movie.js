@@ -118,3 +118,35 @@ const revealObserver = new IntersectionObserver((entries) => {
 });
 
 document.querySelectorAll('.reveal, .reveal-row').forEach((el) => revealObserver.observe(el));
+
+// ===== Киноны мөрийг зүүн, баруун тийш гүйлгэх =====
+document.querySelectorAll('.studio-controls').forEach((controls) => {
+  const previous = controls.querySelector('[data-scroll="prev"]');
+  const next = controls.querySelector('[data-scroll="next"]');
+  const row = document.getElementById(previous.getAttribute('aria-controls'));
+
+  function updateControls() {
+    const maxScroll = row.scrollWidth - row.clientWidth;
+    controls.hidden = maxScroll <= 1;
+    previous.disabled = row.scrollLeft <= 1;
+    next.disabled = maxScroll - row.scrollLeft <= 1;
+  }
+
+  function scrollMovies(direction) {
+    const card = row.querySelector('.zurg');
+    const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+    const step = card.getBoundingClientRect().width + gap;
+    // Нэг картыг үлдээж, дараагийн хэсэг рүү шилжинэ.
+    const count = Math.max(1, Math.floor(row.clientWidth / step) - 1);
+    row.scrollBy({
+      left: direction * step * count,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    });
+  }
+
+  previous.addEventListener('click', () => scrollMovies(-1));
+  next.addEventListener('click', () => scrollMovies(1));
+  row.addEventListener('scroll', updateControls, { passive: true });
+  new ResizeObserver(updateControls).observe(row);
+  updateControls();
+});
