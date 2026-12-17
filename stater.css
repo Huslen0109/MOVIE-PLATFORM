@@ -192,3 +192,90 @@ body{
 .register-prompt a:hover {
     text-decoration: underline;
 }
+
+
+/* ===== Таблет: zoom-ыг багасгаж нэвтрэх хэсгийг баганадаа багтаана ===== */
+@media (max-width: 1024px) {
+    .login-page {
+        grid-template-columns: 42% 58%;
+    }
+
+    .login-panel {
+        zoom: 1.05;
+    }
+}
+
+/* ===== Гар утас: хоёр багана → нэг багана. Постер дээр нь баннер болж, нэвтрэх хэсэг доор нь ===== */
+@media (max-width: 600px) {
+    .login-page {
+        grid-template-columns: 1fr;
+    }
+
+    .movie-promo {
+        position: relative;
+        height: 34vh;
+    }
+
+    .movie-poster {
+        object-position: center 30%;
+    }
+
+    /* Постерын доод ирмэгийг дэвсгэрийн өнгө рүү зөөлөн уусгана */
+    .movie-promo::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(8, 10, 16, 0) 40%, #080A10);
+    }
+
+    .login-panel {
+        position: relative;      /* постерын уусалтаас дээр харагдана */
+        zoom: 1;
+        justify-content: flex-start;
+        margin-top: -36px;
+        padding: 0 20px 40px;
+    }
+
+    .brand {
+        font-size: 32px;
+    }
+
+    .brand-mark {
+        height: 36px;
+    }
+
+    .login-panel h1 {
+        font-size: 26px;
+    }
+
+    /* Хуруугаар дарахад хангалттай том (44px) товч, талбарууд */
+    .social-button {
+        min-height: 44px;
+        font-size: 13px;
+    }
+
+    .login-divider {
+        font-size: 11px;
+    }
+
+    .form-field label {
+        font-size: 12px;
+    }
+
+    /* 16px-ээс жижиг бичигтэй талбарт дарахад iPhone хуудсыг автоматаар томруулдаг */
+    .form-field input {
+        min-height: 44px;
+        padding: 8px 16px;
+        font-size: 16px;
+    }
+
+    .forgot-password,
+    .register-prompt {
+        font-size: 13px;
+    }
+
+    .login-button {
+        min-height: 48px;
+        font-size: 14px;
+    }
+}

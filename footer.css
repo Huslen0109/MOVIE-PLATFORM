@@ -129,10 +129,20 @@
     .lf-column {
         padding-left: 20px;
         border-right: none;
+        min-height: 0;
     }
 
     .lf-column h2 {
         font-size: 20px;
+    }
+
+    /* 11px is too small to read and tap on a phone */
+    .lf-footer a {
+        font-size: 13px;
+    }
+
+    .lf-column a {
+        margin-bottom: 12px;
     }
 
     .lf-bottom {
@@ -141,8 +151,14 @@
         text-align: center;
     }
 
+    .lf-bottom p {
+        font-size: 11px;
+    }
+
     .lf-policy {
-        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 20px;
     }
 
 }

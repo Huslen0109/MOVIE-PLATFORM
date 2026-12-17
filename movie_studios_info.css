@@ -68,3 +68,46 @@
     font-weight: 550;
     opacity: 0.7;
 }
+
+
+/* ===== Таблет: постерууд бага зэрэг жижигрэнэ ===== */
+@media (max-width: 1024px) {
+    .zuragnuud img {
+        width: 160px;
+        height: 232px;
+        border-radius: 26px;
+    }
+
+    .zurg {
+        flex-basis: 160px;
+    }
+}
+
+/* ===== Гар утас: дэлгэцэнд 2.5 орчим постер харагдана, үлдсэнийг нь хажуу тийш гүйлгэнэ ===== */
+@media (max-width: 600px) {
+    .marvel,
+    .universal_studios {
+        font-size: 18px;
+    }
+
+    .zuragnuud {
+        gap: 12px;
+        padding: 12px 16px 16px;
+        scroll-padding: 0 16px;
+    }
+
+    .zuragnuud img {
+        width: 128px;
+        height: 186px;
+        border-radius: 20px;
+    }
+
+    .zurg {
+        flex-basis: 128px;
+    }
+
+    .ner {
+        margin-top: 8px;
+        font-size: 13px;
+    }
+}
