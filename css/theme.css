@@ -1,0 +1,337 @@
+:root {
+  color-scheme: light;
+  --theme-bg: #fff;
+  --theme-page: #f5f6f8;
+  --theme-surface: #fcfcfc;
+  --theme-soft: #f0f2f5;
+  --theme-text: #171717;
+  --theme-muted: #626b78;
+  --theme-border: #dcdfe4;
+  --theme-glass: rgba(255, 255, 255, 0.8);
+  --theme-panel: rgba(255, 255, 255, 0.95);
+  --theme-contrast: #171717;
+  --theme-on-contrast: #fff;
+  --theme-link: #326a91;
+  --theme-icon: invert(0);
+  --theme-hover-icon: invert(1);
+  --theme-brand: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
+  --theme-logo: invert(0);
+  --theme-logo-blend: multiply;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-bg: #0d1119;
+  --theme-page: #0b0e15;
+  --theme-surface: #171e2b;
+  --theme-soft: #202a3b;
+  --theme-text: #eef2f8;
+  --theme-muted: #aab6c8;
+  --theme-border: #344156;
+  --theme-glass: rgba(23, 30, 43, 0.88);
+  --theme-panel: rgba(23, 30, 43, 0.97);
+  --theme-contrast: #eef2f8;
+  --theme-on-contrast: #0d1119;
+  --theme-link: #93c5fd;
+  --theme-icon: invert(1);
+  --theme-hover-icon: invert(0);
+  --theme-brand: brightness(0) invert(1) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
+  --theme-logo: invert(1);
+  --theme-logo-blend: screen;
+}
+
+body {
+  background: var(--theme-bg);
+  color: var(--theme-text);
+}
+
+.profile-page {
+  background: var(--theme-page);
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 1px solid var(--theme-border);
+  border-radius: 50%;
+  background: var(--theme-glass);
+  color: var(--theme-text);
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.theme-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle:hover {
+  background: var(--theme-soft);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--theme-link);
+  outline-offset: 3px;
+}
+
+.welcome-page > .theme-toggle {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 150;
+}
+
+.header .search {
+  min-width: 0;
+  gap: 10px;
+}
+
+.header .search-box,
+.search-input {
+  min-width: 0;
+}
+
+.search label {
+  flex-shrink: 0;
+}
+
+.header,
+.nav a,
+.search-input,
+.profile-panel,
+.profile-menu a,
+.view-profile,
+.back-btn,
+.brand,
+.edit-btn,
+#cancelBtn,
+.input-group input,
+.input-group select {
+  color: var(--theme-text);
+}
+
+.nav,
+.search label,
+.search-input {
+  background: var(--theme-glass);
+  border-color: var(--theme-border);
+}
+
+.dropdown,
+.profile-panel {
+  background: var(--theme-panel);
+  border-color: var(--theme-border);
+}
+
+.nav a img,
+.search label img,
+.profile-avatar img {
+  filter: var(--theme-icon);
+}
+
+.header .logo img {
+  filter: var(--theme-brand);
+}
+
+.lf-logo img,
+.navbar .logo {
+  filter: var(--theme-logo);
+  mix-blend-mode: var(--theme-logo-blend);
+}
+
+.nav a:hover,
+.nav .dropdown a:hover,
+.search label:hover,
+.profile-menu a:hover,
+.view-profile:hover,
+.profile-close:hover,
+.modal-close:hover {
+  background: var(--theme-contrast);
+  color: var(--theme-on-contrast);
+}
+
+.nav a:hover img,
+.search label:hover img {
+  filter: var(--theme-hover-icon);
+}
+
+.top::after {
+  background: linear-gradient(to bottom, transparent, var(--theme-bg));
+}
+
+.dots label {
+  background: var(--theme-muted);
+  box-shadow: 0 0 0 2px var(--theme-border);
+}
+
+html[data-theme] #s1:checked ~ .dots label[for="s1"],
+html[data-theme] #s2:checked ~ .dots label[for="s2"],
+html[data-theme] #s3:checked ~ .dots label[for="s3"],
+html[data-theme] #s4:checked ~ .dots label[for="s4"],
+html[data-theme] #s5:checked ~ .dots label[for="s5"] {
+  background: var(--theme-text);
+}
+
+.studios hr {
+  border: 0;
+  height: 1px;
+  background: var(--theme-border);
+}
+
+.studio-scroll,
+.movie-modal[popover],
+.modal-box,
+.lf-footer,
+.navbar,
+.profile-card,
+.stat-card,
+#cancelBtn,
+.input-group input,
+.input-group select {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+}
+
+.lf-column,
+.lf-bottom,
+.view-profile,
+.edit-btn {
+  border-color: var(--theme-border);
+}
+
+.lf-column h2,
+.lf-footer a:hover {
+  color: var(--theme-text);
+}
+
+.lf-footer a,
+.lf-bottom p,
+.modal-desc,
+.page-heading p,
+.section-heading p,
+.user-info p,
+.stat-card p,
+.input-group input:disabled,
+.input-group select:disabled,
+.login-divider,
+.form-field label,
+.register-prompt {
+  color: var(--theme-muted);
+}
+
+.profile-close,
+.modal-close,
+.profile-avatar,
+.modal-meta span,
+.avatar-container,
+.input-group input:disabled,
+.input-group select:disabled,
+.form-field input,
+.social-button {
+  background: var(--theme-soft);
+  color: var(--theme-text);
+}
+
+.avatar-container svg {
+  fill: var(--theme-text);
+}
+
+.avatar-edit {
+  background: var(--theme-contrast);
+  color: var(--theme-on-contrast);
+  border-color: var(--theme-surface);
+}
+
+.profile-card hr,
+.login-divider::before,
+.login-divider::after {
+  background: var(--theme-border);
+}
+
+.edit-btn:hover,
+#cancelBtn:hover,
+.social-button:hover {
+  background: var(--theme-border);
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.form-field input:focus {
+  border-color: var(--theme-link);
+}
+
+#saveBtn,
+.modal-trailer {
+  background: var(--theme-contrast);
+  color: var(--theme-on-contrast);
+  border-color: var(--theme-contrast);
+}
+
+#saveBtn:hover {
+  background: var(--theme-muted);
+}
+
+.modal-trailer:hover {
+  background: #e50914;
+  color: #fff;
+}
+
+:root[data-theme="dark"] #message {
+  color: #6ee7a0;
+}
+
+.form-field input {
+  border-color: var(--theme-border);
+}
+
+.form-field input::placeholder,
+.input-group input::placeholder,
+.search-input::placeholder {
+  color: var(--theme-muted);
+  opacity: 1;
+}
+
+.forgot-password,
+.register-prompt a {
+  color: var(--theme-link);
+}
+
+@media (hover: hover) {
+  .studio-scroll:hover:not(:disabled) {
+    background: var(--theme-contrast);
+    color: var(--theme-on-contrast);
+  }
+}
+
+@media (hover: none) {
+  .nav-item:hover > a {
+    background: var(--theme-contrast);
+    color: var(--theme-on-contrast);
+  }
+
+  .nav-item:hover > a img {
+    filter: var(--theme-hover-icon);
+  }
+}
+
+@media (max-width: 600px) {
+  .movie-promo::after {
+    background: linear-gradient(to bottom, transparent 40%, var(--theme-bg));
+  }
+
+  .navbar {
+    gap: 12px;
+    padding-inline: 16px;
+  }
+}
