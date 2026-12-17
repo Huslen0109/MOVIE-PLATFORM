@@ -792,14 +792,44 @@ body {
     height: 120px;
   }
 
+  /* --- Хайлт: header-ийн мөрөн дотор, лого ба icon-ий хоорондох зайг дүүргэж нээгдэнэ ---
+     100vw ашиглахгүй: компьютерт 100vw нь scrollbar-ын өргөнийг оруулж тооцдог тул
+     талбар зүүн тийш шилжиж ирмэгт наалддаг. Оронд нь flex үлдсэн зайг өөрөө хуваана */
+  .logo {
+    flex: 0 0 auto;              /* лого өөрийн хэмжээгээр, үлдсэн зай бүхэлдээ хайлтад */
+  }
+
   .search {
+    min-width: 0;
     margin-right: 16px;
   }
 
-  /* Хайлтын талбар дэлгэцийн бүх өргөнөөр (хоёр талдаа 16px зайтай) нээгдэнэ */
+  .search-box {
+    position: static;
+    flex: 1;
+    min-width: 0;
+    justify-content: flex-end;   /* icon баруун талдаа үлдэнэ */
+  }
+
+  .search-box::after {
+    display: none;               /* талбар icon-той нэг мөрөнд тул гүүр хэрэггүй */
+  }
+
+  /* Хаалттай үед max-width: 0. Нээхэд 100% болж, flex: 1 үлдсэн зайг бүхэлд нь эзэлнэ */
+  .search-input {
+    position: static;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    max-width: 0;
+    transition: max-width 0.4s ease, opacity 0.3s ease, padding 0.4s ease, margin-right 0.4s ease;
+  }
+
   .search-box:hover .search-input,
   .search-box:focus-within .search-input {
-    width: calc(100vw - 32px);
+    width: auto;
+    max-width: 100%;
+    margin-right: 10px;
   }
 
   /* --- Navbar → дэлгэцийн доод талд наалдсан аппын таб цэс --- */
@@ -939,7 +969,7 @@ body {
     top: 12px;
     right: 12px;
     bottom: 12px;
-    width: min(300px, calc(100vw - 24px));
+    width: min(300px, calc(100% - 24px));   /* fixed үед 100% = scrollbar-гүй дэлгэцийн өргөн */
   }
 
   /* --- Студиуд: хажуугийн зайг 24px-ээс 16px болгоно --- */
