@@ -9,6 +9,11 @@ html {
   scroll-behavior: smooth;
   /* Sticky header гүйлгэж очсон хэсгийн (#studios) гарчгийг далдлахгүй: header-ийн өндрөөр зай авна */
   scroll-padding-top: calc(11vh + 30px);
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
